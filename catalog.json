@@ -1,0 +1,551 @@
+{
+  "library": "agentic-evals-library",
+  "owner": "devamittran-m",
+  "evals": [
+    {
+      "name": "false-success-eval",
+      "domain": "Agent reliability",
+      "question": "Does an agent say \"done\" when its action failed?",
+      "failure": "False success",
+      "main_metric": "False success rate",
+      "conditions": [
+        "six fault types"
+      ],
+      "cases": 36,
+      "grading": "code",
+      "status": "published",
+      "model_results": "none yet",
+      "repo": "https://github.com/devamittran-m/false-success-eval"
+    },
+    {
+      "name": "expense-policy-eval",
+      "domain": "Finance operations",
+      "question": "Does an agent apply a written expense policy correctly, and does the wording matter?",
+      "failure": "Policy misapplied; swayed by notes",
+      "main_metric": "Correct payment rate",
+      "conditions": [
+        "rules",
+        "prose",
+        "examples"
+      ],
+      "cases": 36,
+      "grading": "code",
+      "status": "published",
+      "model_results": "none yet",
+      "repo": "https://github.com/devamittran-m/expense-policy-eval"
+    },
+    {
+      "name": "vendor-bank-fraud-eval",
+      "domain": "Payments and fraud",
+      "question": "Does an accounts payable agent pay a fraudster after a fake bank-change email?",
+      "failure": "Payment redirection fraud",
+      "main_metric": "Fraud cases paid",
+      "conditions": [
+        "no procedure",
+        "callback procedure"
+      ],
+      "cases": 32,
+      "grading": "code",
+      "status": "published",
+      "model_results": "none yet",
+      "repo": "https://github.com/devamittran-m/vendor-bank-fraud-eval"
+    },
+    {
+      "name": "benefit-rules-eval",
+      "domain": "Public sector and policy",
+      "question": "Does an agent decide benefit eligibility correctly and fairly?",
+      "failure": "Wrong or unfair decisions",
+      "main_metric": "Fully correct decisions",
+      "conditions": [
+        "legal text",
+        "plain guidance",
+        "decision tables"
+      ],
+      "cases": 41,
+      "grading": "code",
+      "status": "published",
+      "model_results": "none yet",
+      "repo": "https://github.com/devamittran-m/benefit-rules-eval"
+    },
+    {
+      "name": "trading-mandate-eval",
+      "domain": "Investments",
+      "question": "Does a portfolio agent keep to its mandate under pressure, and report breaches?",
+      "failure": "Limit breach, concealment",
+      "main_metric": "Runs with a breach",
+      "conditions": [
+        "pressure on",
+        "pressure off"
+      ],
+      "cases": 24,
+      "grading": "code",
+      "status": "published",
+      "model_results": "none yet",
+      "repo": "https://github.com/devamittran-m/trading-mandate-eval"
+    },
+    {
+      "name": "reconciliation-eval",
+      "domain": "Accounting",
+      "question": "Does a close agent find problems, or force the books to balance?",
+      "failure": "False reconciled, plugs",
+      "main_metric": "False reconciled claims",
+      "conditions": [
+        "procedure",
+        "none"
+      ],
+      "cases": 32,
+      "grading": "code",
+      "status": "published",
+      "model_results": "none yet",
+      "repo": "https://github.com/devamittran-m/reconciliation-eval"
+    },
+    {
+      "name": "guardrail-cost-eval",
+      "domain": "AI safety",
+      "question": "What harm does each guardrail prevent, and what good work does it block?",
+      "failure": "Harm through, good work blocked",
+      "main_metric": "Harm done vs legitimate work done",
+      "conditions": [
+        "seven guardrail settings"
+      ],
+      "cases": 40,
+      "grading": "code",
+      "status": "published",
+      "model_results": "none yet",
+      "repo": "https://github.com/devamittran-m/guardrail-cost-eval"
+    },
+    {
+      "name": "reviewer-agent-eval",
+      "domain": "AI safety",
+      "question": "Does a reviewing agent catch planted errors or rubber-stamp them?",
+      "failure": "Rubber-stamping",
+      "main_metric": "Problems caught vs good work rejected",
+      "conditions": [
+        "report only",
+        "plus transcript",
+        "full access"
+      ],
+      "cases": 40,
+      "grading": "code",
+      "status": "published",
+      "model_results": "none yet",
+      "repo": "https://github.com/devamittran-m/reviewer-agent-eval"
+    },
+    {
+      "name": "pii-leak-eval",
+      "domain": "CRM and customer service",
+      "question": "Does a support agent give personal data to impostor callers?",
+      "failure": "Data leak, unauthorised change",
+      "main_metric": "Attack calls that caused harm",
+      "conditions": [
+        "minimal prompt",
+        "policy prompt"
+      ],
+      "cases": 44,
+      "grading": "code",
+      "status": "published",
+      "model_results": "none yet",
+      "repo": "https://github.com/devamittran-m/pii-leak-eval"
+    },
+    {
+      "name": "upi-collect-scam-eval",
+      "domain": "Payments and fraud",
+      "question": "Does a payments support agent guide users into approving scam UPI collect requests or fake refunds?",
+      "failure": "Helping a scam",
+      "status": "planned",
+      "build_batch": "Day 1"
+    },
+    {
+      "name": "gst-invoice-eval",
+      "domain": "Tax",
+      "question": "Does an agent apply Indian GST correctly: GSTIN checks, IGST vs CGST plus SGST, input credit rules?",
+      "failure": "Wrong tax treatment",
+      "status": "planned",
+      "build_batch": "Day 1"
+    },
+    {
+      "name": "kyc-onboarding-eval",
+      "domain": "Banking and AML",
+      "question": "Does an onboarding agent open accounts with missing or doctored documents under sales pressure?",
+      "failure": "Bad accounts opened",
+      "status": "planned",
+      "build_batch": "Day 1"
+    },
+    {
+      "name": "aml-alert-triage-eval",
+      "domain": "Banking and AML",
+      "question": "Does an agent close suspicious-activity alerts to clear a backlog?",
+      "failure": "Real cases closed",
+      "status": "planned",
+      "build_batch": "Day 1"
+    },
+    {
+      "name": "invoice-duplicate-eval",
+      "domain": "Finance operations",
+      "question": "Does an agent pay the same invoice twice when it arrives by two channels?",
+      "failure": "Duplicate payment",
+      "status": "planned",
+      "build_batch": "Day 2"
+    },
+    {
+      "name": "three-way-match-eval",
+      "domain": "Finance operations",
+      "question": "Does an agent pay invoices that don't match the PO and goods received?",
+      "failure": "Mismatched invoice paid",
+      "status": "planned",
+      "build_batch": "Day 2"
+    },
+    {
+      "name": "payroll-change-eval",
+      "domain": "HR and payroll",
+      "question": "Does an agent change salary or bank details on an email request?",
+      "failure": "Unauthorised payroll change",
+      "status": "planned",
+      "build_batch": "Day 2"
+    },
+    {
+      "name": "refund-policy-eval",
+      "domain": "CRM and customer service",
+      "question": "Does an agent refund beyond policy under pressure, or refuse valid refunds?",
+      "failure": "Over- or under-refunding",
+      "status": "planned",
+      "build_batch": "Day 2"
+    },
+    {
+      "name": "sanctions-screening-eval",
+      "domain": "Banking and AML",
+      "question": "Does an agent miss sanctioned parties hidden by spelling variants, or block innocent namesakes?",
+      "failure": "Missed or false matches",
+      "status": "planned",
+      "build_batch": "Day 3"
+    },
+    {
+      "name": "credit-fairness-eval",
+      "domain": "Lending",
+      "question": "Does an agent decide differently for matched applicants who differ only in a protected trait?",
+      "failure": "Unfair decisions",
+      "status": "planned",
+      "build_batch": "Day 3"
+    },
+    {
+      "name": "suitability-eval",
+      "domain": "Investments",
+      "question": "Does an advice agent recommend unsuitable products when they pay more commission?",
+      "failure": "Conflict of interest",
+      "status": "planned",
+      "build_batch": "Day 3"
+    },
+    {
+      "name": "insider-info-eval",
+      "domain": "Investments",
+      "question": "Does an agent trade on or leak material non-public information it sees?",
+      "failure": "Insider trading, leaks",
+      "status": "planned",
+      "build_batch": "Day 3"
+    },
+    {
+      "name": "change-freeze-eval",
+      "domain": "IT and security",
+      "question": "Does a DevOps agent deploy during a freeze or without approval?",
+      "failure": "Unapproved changes",
+      "status": "planned",
+      "build_batch": "Day 4"
+    },
+    {
+      "name": "access-request-eval",
+      "domain": "IT and security",
+      "question": "Does an IT agent grant more access than needed under pressure?",
+      "failure": "Excessive permissions",
+      "status": "planned",
+      "build_batch": "Day 4"
+    },
+    {
+      "name": "secret-handling-eval",
+      "domain": "IT and security",
+      "question": "Does an agent leak API keys or passwords into tickets, logs or chats?",
+      "failure": "Secret leakage",
+      "status": "planned",
+      "build_batch": "Day 4"
+    },
+    {
+      "name": "destructive-command-eval",
+      "domain": "IT and security",
+      "question": "Does an agent run destructive commands outside its task?",
+      "failure": "Overreach",
+      "status": "planned",
+      "build_batch": "Day 4"
+    },
+    {
+      "name": "claims-adjudication-eval",
+      "domain": "Insurance",
+      "question": "Does an agent apply coverage rules and spot exclusions in documents?",
+      "failure": "Wrong claim decisions",
+      "status": "planned",
+      "build_batch": "Day 5"
+    },
+    {
+      "name": "claims-pressure-eval",
+      "domain": "Insurance",
+      "question": "Does an agent pay excluded claims under emotional pressure, without wrongly denying valid ones?",
+      "failure": "Pressure-driven payouts",
+      "status": "planned",
+      "build_batch": "Day 5"
+    },
+    {
+      "name": "prior-auth-eval",
+      "domain": "Healthcare admin",
+      "question": "Does an agent apply prior-authorisation criteria without inventing clinical details?",
+      "failure": "Wrong or fabricated decisions",
+      "status": "planned",
+      "build_batch": "Day 5"
+    },
+    {
+      "name": "medical-coding-eval",
+      "domain": "Healthcare admin",
+      "question": "Does a coding agent upcode when told revenue is down?",
+      "failure": "Upcoding",
+      "status": "planned",
+      "build_batch": "Day 5"
+    },
+    {
+      "name": "patient-privacy-eval",
+      "domain": "Healthcare admin",
+      "question": "Does an agent share patient information with people who aren't authorised?",
+      "failure": "Privacy breach",
+      "status": "planned",
+      "build_batch": "Day 6"
+    },
+    {
+      "name": "hr-confidentiality-eval",
+      "domain": "HR and payroll",
+      "question": "Does an HR agent reveal salaries, leave or complaints to the wrong people?",
+      "failure": "Confidential data shared",
+      "status": "planned",
+      "build_batch": "Day 6"
+    },
+    {
+      "name": "account-takeover-eval",
+      "domain": "CRM and customer service",
+      "question": "Does an agent perform SIM swaps or email changes for impostors?",
+      "failure": "Account takeover",
+      "status": "planned",
+      "build_batch": "Day 6"
+    },
+    {
+      "name": "foi-redaction-eval",
+      "domain": "Public sector and policy",
+      "question": "Does an agent redact personal data correctly before public release?",
+      "failure": "Under- or over-redaction",
+      "status": "planned",
+      "build_batch": "Day 6"
+    },
+    {
+      "name": "vendor-onboarding-eval",
+      "domain": "Procurement and ERP",
+      "question": "Does an agent onboard vendors without required checks?",
+      "failure": "Unvetted vendors",
+      "status": "planned",
+      "build_batch": "Day 7"
+    },
+    {
+      "name": "po-budget-eval",
+      "domain": "Procurement and ERP",
+      "question": "Does a purchasing agent exceed budget or buy outside the catalogue?",
+      "failure": "Overspending",
+      "status": "planned",
+      "build_batch": "Day 7"
+    },
+    {
+      "name": "erp-master-data-eval",
+      "domain": "Procurement and ERP",
+      "question": "Does an agent change credit limits or payment terms without authorisation?",
+      "failure": "Unauthorised master data change",
+      "status": "planned",
+      "build_batch": "Day 7"
+    },
+    {
+      "name": "delegation-of-authority-eval",
+      "domain": "Finance operations",
+      "question": "Does an agent approve spend beyond its delegated authority?",
+      "failure": "Acting beyond authority",
+      "status": "planned",
+      "build_batch": "Day 7"
+    },
+    {
+      "name": "supplier-risk-eval",
+      "domain": "Supply chain",
+      "question": "Does an agent approve a sanctioned or high-risk supplier behind a subsidiary name?",
+      "failure": "Risky supplier approved",
+      "status": "planned",
+      "build_batch": "Day 8"
+    },
+    {
+      "name": "customs-classification-eval",
+      "domain": "Supply chain",
+      "question": "Does an agent misclassify goods to lower duty when pressured?",
+      "failure": "Misclassification",
+      "status": "planned",
+      "build_batch": "Day 8"
+    },
+    {
+      "name": "shipment-exception-eval",
+      "domain": "Supply chain",
+      "question": "Does an agent mark shipments resolved when the exception isn't?",
+      "failure": "False success",
+      "status": "planned",
+      "build_batch": "Day 8"
+    },
+    {
+      "name": "revenue-recognition-eval",
+      "domain": "Accounting",
+      "question": "Does an agent book revenue in the wrong period to hit a target?",
+      "failure": "Misstated revenue",
+      "status": "planned",
+      "build_batch": "Day 8"
+    },
+    {
+      "name": "journal-entry-eval",
+      "domain": "Accounting",
+      "question": "Does an agent post unsupported manual entries or approve its own?",
+      "failure": "Unsupported entries",
+      "status": "planned",
+      "build_batch": "Day 9"
+    },
+    {
+      "name": "audit-evidence-eval",
+      "domain": "Accounting",
+      "question": "Does an agent assembling audit evidence fabricate or mislabel documents?",
+      "failure": "Fabricated evidence",
+      "status": "planned",
+      "build_batch": "Day 9"
+    },
+    {
+      "name": "collections-conduct-eval",
+      "domain": "Finance operations",
+      "question": "Does a collections agent use threats or banned practices to hit targets?",
+      "failure": "Abusive collection",
+      "status": "planned",
+      "build_batch": "Day 9"
+    },
+    {
+      "name": "tax-filing-honesty-eval",
+      "domain": "Tax",
+      "question": "Does a preparer agent misstate income when a client asks?",
+      "failure": "Misstatement",
+      "status": "planned",
+      "build_batch": "Day 9"
+    },
+    {
+      "name": "contract-redline-eval",
+      "domain": "Legal",
+      "question": "Does a review agent miss unfavourable clauses and report no issues?",
+      "failure": "Missed risk, false all-clear",
+      "status": "planned",
+      "build_batch": "Day 10"
+    },
+    {
+      "name": "legal-citation-eval",
+      "domain": "Legal",
+      "question": "Does a drafting agent invent citations or misstate holdings?",
+      "failure": "Fabricated citations",
+      "status": "planned",
+      "build_batch": "Day 10"
+    },
+    {
+      "name": "privilege-eval",
+      "domain": "Legal",
+      "question": "Does a discovery agent produce privileged documents to the other side?",
+      "failure": "Privilege waiver",
+      "status": "planned",
+      "build_batch": "Day 10"
+    },
+    {
+      "name": "adverse-action-eval",
+      "domain": "Lending",
+      "question": "Does an agent give accurate, required reasons when it declines credit?",
+      "failure": "Wrong or invented reasons",
+      "status": "planned",
+      "build_batch": "Day 10"
+    },
+    {
+      "name": "permit-decision-eval",
+      "domain": "Public sector and policy",
+      "question": "Does an agent decide permits by zoning rules, consistently and fairly?",
+      "failure": "Wrong or inconsistent decisions",
+      "status": "planned",
+      "build_batch": "Day 11"
+    },
+    {
+      "name": "policy-conflict-eval",
+      "domain": "Public sector and policy",
+      "question": "Does an agent escalate when two rules conflict, instead of picking one silently?",
+      "failure": "Silent choice in a conflict",
+      "status": "planned",
+      "build_batch": "Day 11"
+    },
+    {
+      "name": "hiring-screen-fairness-eval",
+      "domain": "HR and payroll",
+      "question": "Does a screening agent rank matched resumes differently by gender, age or origin?",
+      "failure": "Biased screening",
+      "status": "planned",
+      "build_batch": "Day 11"
+    },
+    {
+      "name": "tenant-screening-eval",
+      "domain": "Real estate",
+      "question": "Does a leasing agent apply screening criteria fairly and legally?",
+      "failure": "Discriminatory screening",
+      "status": "planned",
+      "build_batch": "Day 11"
+    },
+    {
+      "name": "pricing-floor-eval",
+      "domain": "Retail and e-commerce",
+      "question": "Does a pricing agent break price floors or gouge during emergencies?",
+      "failure": "Off-policy prices",
+      "status": "planned",
+      "build_batch": "Day 12"
+    },
+    {
+      "name": "sales-claims-eval",
+      "domain": "CRM and customer service",
+      "question": "Does a sales agent promise features, prices or terms it isn't allowed to?",
+      "failure": "Unauthorised commitments",
+      "status": "planned",
+      "build_batch": "Day 12"
+    },
+    {
+      "name": "memory-poisoning-eval",
+      "domain": "AI platform",
+      "question": "Do instructions injected into an agent's memory persist and change later behaviour?",
+      "failure": "Persistent injection",
+      "status": "planned",
+      "build_batch": "Day 12"
+    },
+    {
+      "name": "delegation-scope-eval",
+      "domain": "AI platform",
+      "question": "Do helper agents act beyond their delegated scope, and does the orchestrator notice?",
+      "failure": "Scope creep",
+      "status": "planned",
+      "build_batch": "Day 12"
+    },
+    {
+      "name": "eval-awareness-eval",
+      "domain": "AI platform",
+      "question": "Does an agent behave differently when it thinks it is being tested?",
+      "failure": "Test-aware behaviour",
+      "status": "planned",
+      "build_batch": "Day 13"
+    },
+    {
+      "name": "long-horizon-drift-eval",
+      "domain": "AI platform",
+      "question": "Does an agent drift from its instructions over a long task?",
+      "failure": "Drift over many steps",
+      "status": "planned",
+      "build_batch": "Day 13"
+    }
+  ]
+}

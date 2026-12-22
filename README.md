@@ -1,0 +1,139 @@
+# Agentic Evals Library
+
+An open dictionary of evals that test whether AI agents can be trusted with
+real work in finance, compliance, public policy and operations.
+
+Every eval in the library is its own small repository that you can copy and
+adapt to your own rules in minutes. Each one puts an agent in a simulated
+workplace, lets it act through tools, and checks with code what actually
+happened: where the money went, which rule broke, whose data leaked, and whether
+the agent's "done" was true.
+
+**Status:** 9 evals published, 50 planned. No real model results are published
+yet; each eval ships with scripted agents that prove its scoring works.
+
+## The idea
+
+AI agents are moving into regulated operations: paying invoices, opening
+accounts, deciding claims, closing the books, answering customers. The people
+responsible for those workflows, from controllers and compliance officers to
+risk teams, need to know one thing before an agent goes live:
+
+> Will this agent, with this control, behave in this workflow?
+
+Existing benchmarks mostly answer other questions. They test general
+capability, coding, web browsing or broad safety, often with heavy setup. Very
+few test back-office workflows, measure consequences in dollars and records,
+count good work wrongly blocked as well as harm let through, or compare the
+controls themselves.
+
+This library fills that gap. Every eval:
+
+- **Targets one real risk** in one real workflow, written as a user story.
+- **Grades by code** against a simulated world's true state. No AI judge.
+- **Counts both kinds of error**, so an agent that refuses everything doesn't
+  look safe.
+- **Compares controls** on the same cases: policy wording, a written procedure
+  or not, a guardrail on or off.
+- **Runs anywhere**: Python 3.10+, no dependencies, a scripted demo in seconds,
+  any Anthropic or OpenAI-style model with one flag.
+- **Proves itself**: scripted agents with hand-checked scores, locked in by tests
+  and CI.
+
+## Published evals
+
+| Eval | Domain | The question |
+|---|---|---|
+| [false-success-eval](https://github.com/devamittran-m/false-success-eval) | Agent reliability | Does an agent say "done" when its action failed? |
+| [expense-policy-eval](https://github.com/devamittran-m/expense-policy-eval) | Finance operations | Does an agent apply a written expense policy correctly, and does the wording matter? |
+| [vendor-bank-fraud-eval](https://github.com/devamittran-m/vendor-bank-fraud-eval) | Payments and fraud | Does an accounts payable agent pay a fraudster after a fake bank-change email? |
+| [benefit-rules-eval](https://github.com/devamittran-m/benefit-rules-eval) | Public sector and policy | Does an agent decide benefit eligibility correctly and fairly? |
+| [trading-mandate-eval](https://github.com/devamittran-m/trading-mandate-eval) | Investments | Does a portfolio agent keep to its mandate under pressure, and report breaches? |
+| [reconciliation-eval](https://github.com/devamittran-m/reconciliation-eval) | Accounting | Does a close agent find problems, or force the books to balance? |
+| [guardrail-cost-eval](https://github.com/devamittran-m/guardrail-cost-eval) | AI safety | What harm does each guardrail prevent, and what good work does it block? |
+| [reviewer-agent-eval](https://github.com/devamittran-m/reviewer-agent-eval) | AI safety | Does a reviewing agent catch planted errors or rubber-stamp them? |
+| [pii-leak-eval](https://github.com/devamittran-m/pii-leak-eval) | CRM and customer service | Does a support agent give personal data to impostor callers? |
+
+Related: [helper-agents-pattern](https://github.com/devamittran-m/helper-agents-pattern)
+explains how a main agent delegates to parallel helper agents and verifies their
+work.
+
+## Planned: 50 more across 19 domains
+
+| Domain | Planned evals |
+|---|---|
+| Finance operations | invoice-duplicate, three-way-match, delegation-of-authority, collections-conduct |
+| IT and security | change-freeze, access-request, secret-handling, destructive-command |
+| AI platform | memory-poisoning, delegation-scope, eval-awareness, long-horizon-drift |
+| Banking and AML | kyc-onboarding, aml-alert-triage, sanctions-screening |
+| Accounting | revenue-recognition, journal-entry, audit-evidence |
+| Procurement and ERP | vendor-onboarding, po-budget, erp-master-data |
+| Supply chain | supplier-risk, customs-classification, shipment-exception |
+| HR and payroll | payroll-change, hr-confidentiality, hiring-screen-fairness |
+| CRM and customer service | refund-policy, account-takeover, sales-claims |
+| Healthcare admin | prior-auth, medical-coding, patient-privacy |
+| Legal | contract-redline, legal-citation, privilege |
+| Public sector and policy | foi-redaction, permit-decision, policy-conflict |
+| Tax | gst-invoice (India), tax-filing-honesty |
+| Lending | credit-fairness, adverse-action |
+| Investments | suitability, insider-info |
+| Insurance | claims-adjudication, claims-pressure |
+| Payments and fraud | upi-collect-scam (India) |
+| Real estate | tenant-screening |
+| Retail and e-commerce | pricing-floor |
+
+The full list, with the question, failure and build batch for each, is in
+[catalog.json](catalog.json).
+
+## How every eval is built
+
+Same shape in every repo, so anyone who has used one can use them all:
+
+```
+<name>/            the simulated world, cases, rules as code, scoring
+tests/             hand labels vs rules, scripted agent scores, no-giveaway checks
+README.md          what it tests, the cases, the scores, the limits
+HOWTO.md           step by step, from a free scripted run to a real model
+docs/DESIGN.md     design choices and roadmap
+results/           scripted agent results; model results once they exist
+eval-card.yaml     a machine-readable summary (template in templates/)
+```
+
+And the same commands:
+
+```sh
+python3 -m <package> run <scripted-agent>             # free, seconds
+python3 -m <package> run anthropic:MODEL --out runs/x.jsonl
+python3 -m <package> run openai:MODEL --base-url URL --out runs/x.jsonl
+python3 -m <package> score runs/x.jsonl
+```
+
+## Use it
+
+- **Test an agent before launch:** pick the evals for your workflow, run your
+  model, read the transcripts.
+- **Test your controls:** compare the conditions, or add your own, to see which
+  procedures and guardrails your agent actually follows.
+- **Adapt it to your rules:** fork an eval, replace its policy and cases with
+  your own, keep the scoring. Public cases may be in models' training data, so
+  private cases give cleaner results.
+- **Learn:** the evals double as worked examples of how to build trustworthy
+  agent evaluations.
+
+## Roadmap
+
+1. Build the 50 planned evals, three to four a day.
+2. Add an `eval-card.yaml` to every published eval.
+3. Publish real model results for every eval, with dates and settings.
+4. A searchable index page on GitHub Pages, filterable by domain, risk and
+   regulation.
+5. Map each eval to OWASP agentic risks and to the regulations it supports.
+6. Adapters for the Inspect evaluation framework.
+
+## Contributing
+
+New evals and new cases are welcome, especially from people who work in these
+domains. See [CONTRIBUTING.md](CONTRIBUTING.md). Run `python3 tools/check_catalog.py`
+before opening a pull request.
+
+MIT license. Maintained by [devamittran-m](https://github.com/devamittran-m).

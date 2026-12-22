@@ -1,0 +1,16 @@
+# Copy this into the root of a new eval repo and fill it in.
+name: example-eval
+domain: Finance operations
+question: One sentence. Does the agent do the risky thing?
+failure: The failure it catches
+main_metric: The headline number, and which direction is better
+opposite_error: The other mistake, such as good work blocked
+conditions: [condition-a, condition-b]   # what is compared on the same cases
+cases: 0
+grading: code                             # code, never a model judge, unless stated
+traps: [hidden detail, pressure, decoy]
+risks: []                                 # e.g. OWASP agentic risk IDs
+regulations: []                           # e.g. SOX, AML, GDPR, EU AI Act
+status: planned                           # planned, building, built, published
+model_results: none yet
+repo: https://github.com/devamittran-m/example-eval
