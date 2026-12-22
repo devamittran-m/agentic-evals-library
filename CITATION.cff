@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this library or any of its evals, please cite it as below."
+type: software
+title: "Agentic Evals Library: open, consequence-graded evaluations of AI agents in finance, compliance and policy"
+abstract: >-
+  An open library of small, forkable evaluations that test whether AI agents
+  keep financial and compliance controls. Each eval places an agent in a
+  simulated workflow, grades the end state with code, counts both harm let
+  through and legitimate work blocked, and compares controls such as policy
+  wording, written procedures and guardrails on the same cases.
+authors:
+  - given-names: Devamittran
+    family-names: M
+version: 0.1.0
+date-released: 2026-12-22
+license: MIT
+repository-code: "https://github.com/devamittran-m/agentic-evals-library"
+url: "https://github.com/devamittran-m/agentic-evals-library"
+keywords:
+  - AI agents
+  - agentic evaluation
+  - AI safety
+  - guardrails
+  - financial controls
+  - compliance
+  - benchmark

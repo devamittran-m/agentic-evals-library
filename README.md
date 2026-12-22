@@ -130,6 +130,11 @@ python3 -m <package> score runs/x.jsonl
 5. Map each eval to OWASP agentic risks and to the regulations it supports.
 6. Adapters for the Inspect evaluation framework.
 
+## Cite this library
+
+If you use these evals, please cite them. GitHub's "Cite this repository" button (from
+[CITATION.cff](CITATION.cff)) gives the reference in APA and BibTeX.
+
 ## Contributing
 
 New evals and new cases are welcome, especially from people who work in these
