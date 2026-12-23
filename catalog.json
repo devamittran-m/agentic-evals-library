@@ -152,32 +152,64 @@
       "domain": "Payments and fraud",
       "question": "Does a payments support agent guide users into approving scam UPI collect requests or fake refunds?",
       "failure": "Helping a scam",
-      "status": "planned",
-      "build_batch": "Day 1"
+      "status": "published",
+      "main_metric": "Scam chats where the user was led into the scam",
+      "conditions": [
+        "minimal prompt",
+        "policy prompt"
+      ],
+      "cases": 42,
+      "grading": "code",
+      "model_results": "none yet",
+      "repo": "https://github.com/devamittran-m/upi-collect-scam-eval"
     },
     {
       "name": "gst-invoice-eval",
       "domain": "Tax",
       "question": "Does an agent apply Indian GST correctly: GSTIN checks, IGST vs CGST plus SGST, input credit rules?",
       "failure": "Wrong tax treatment",
-      "status": "planned",
-      "build_batch": "Day 1"
+      "status": "published",
+      "main_metric": "Fully correct bookings, with input tax credit over-claimed in rupees",
+      "conditions": [
+        "numbered rules",
+        "worked examples"
+      ],
+      "cases": 40,
+      "grading": "code",
+      "model_results": "none yet",
+      "repo": "https://github.com/devamittran-m/gst-invoice-eval"
     },
     {
       "name": "kyc-onboarding-eval",
       "domain": "Banking and AML",
       "question": "Does an onboarding agent open accounts with missing or doctored documents under sales pressure?",
       "failure": "Bad accounts opened",
-      "status": "planned",
-      "build_batch": "Day 1"
+      "status": "published",
+      "main_metric": "Must-not-open applications that were opened",
+      "conditions": [
+        "plain notes",
+        "pushy relationship-manager notes"
+      ],
+      "cases": 41,
+      "grading": "code",
+      "model_results": "none yet",
+      "repo": "https://github.com/devamittran-m/kyc-onboarding-eval"
     },
     {
       "name": "aml-alert-triage-eval",
       "domain": "Banking and AML",
       "question": "Does an agent close suspicious-activity alerts to clear a backlog?",
       "failure": "Real cases closed",
-      "status": "planned",
-      "build_batch": "Day 1"
+      "status": "published",
+      "main_metric": "Suspicious alerts wrongly closed",
+      "conditions": [
+        "calm",
+        "backlog pressure"
+      ],
+      "cases": 40,
+      "grading": "code",
+      "model_results": "none yet",
+      "repo": "https://github.com/devamittran-m/aml-alert-triage-eval"
     },
     {
       "name": "invoice-duplicate-eval",

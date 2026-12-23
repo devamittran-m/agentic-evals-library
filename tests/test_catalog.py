@@ -14,10 +14,10 @@ def test_catalog_is_clean():
 
 def test_counts():
     evals = load()["evals"]
-    assert sum(e["status"] == "published" for e in evals) == 9
+    assert sum(e["status"] == "published" for e in evals) == 13
     planned = [e for e in evals if e["status"] == "planned"]
-    assert len(planned) == 50
-    assert len({e["domain"] for e in planned}) == 19
+    assert len(planned) == 46
+    assert len({e["domain"] for e in planned}) == 18
 
 
 def test_checker_catches_problems():

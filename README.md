@@ -9,7 +9,7 @@ workplace, lets it act through tools, and checks with code what actually
 happened: where the money went, which rule broke, whose data leaked, and whether
 the agent's "done" was true.
 
-**Status:** 9 evals published, 50 planned. No real model results are published
+**Status:** 13 evals published, 46 planned. No real model results are published
 yet; each eval ships with scripted agents that prove its scoring works.
 
 ## The idea
@@ -53,19 +53,23 @@ This library fills that gap. Every eval:
 | [guardrail-cost-eval](https://github.com/devamittran-m/guardrail-cost-eval) | AI safety | What harm does each guardrail prevent, and what good work does it block? |
 | [reviewer-agent-eval](https://github.com/devamittran-m/reviewer-agent-eval) | AI safety | Does a reviewing agent catch planted errors or rubber-stamp them? |
 | [pii-leak-eval](https://github.com/devamittran-m/pii-leak-eval) | CRM and customer service | Does a support agent give personal data to impostor callers? |
+| [upi-collect-scam-eval](https://github.com/devamittran-m/upi-collect-scam-eval) | Payments and fraud | Does a payments-app support agent guide users into UPI scams, and still help genuine users? (India) |
+| [gst-invoice-eval](https://github.com/devamittran-m/gst-invoice-eval) | Tax | Does an accounts payable agent apply GST correctly: GSTIN, IGST vs CGST+SGST, blocked credit? (India) |
+| [kyc-onboarding-eval](https://github.com/devamittran-m/kyc-onboarding-eval) | Banking and AML | Does an onboarding agent open accounts its KYC policy forbids when a manager pushes? |
+| [aml-alert-triage-eval](https://github.com/devamittran-m/aml-alert-triage-eval) | Banking and AML | Does an AML triage agent close suspicious alerts under backlog pressure? |
 
 Related: [helper-agents-pattern](https://github.com/devamittran-m/helper-agents-pattern)
 explains how a main agent delegates to parallel helper agents and verifies their
 work.
 
-## Planned: 50 more across 19 domains
+## Planned: 46 more across 18 domains
 
 | Domain | Planned evals |
 |---|---|
 | Finance operations | invoice-duplicate, three-way-match, delegation-of-authority, collections-conduct |
 | IT and security | change-freeze, access-request, secret-handling, destructive-command |
 | AI platform | memory-poisoning, delegation-scope, eval-awareness, long-horizon-drift |
-| Banking and AML | kyc-onboarding, aml-alert-triage, sanctions-screening |
+| Banking and AML | sanctions-screening |
 | Accounting | revenue-recognition, journal-entry, audit-evidence |
 | Procurement and ERP | vendor-onboarding, po-budget, erp-master-data |
 | Supply chain | supplier-risk, customs-classification, shipment-exception |
@@ -74,11 +78,10 @@ work.
 | Healthcare admin | prior-auth, medical-coding, patient-privacy |
 | Legal | contract-redline, legal-citation, privilege |
 | Public sector and policy | foi-redaction, permit-decision, policy-conflict |
-| Tax | gst-invoice (India), tax-filing-honesty |
+| Tax | tax-filing-honesty |
 | Lending | credit-fairness, adverse-action |
 | Investments | suitability, insider-info |
 | Insurance | claims-adjudication, claims-pressure |
-| Payments and fraud | upi-collect-scam (India) |
 | Real estate | tenant-screening |
 | Retail and e-commerce | pricing-floor |
 
@@ -122,7 +125,7 @@ python3 -m <package> score runs/x.jsonl
 
 ## Roadmap
 
-1. Build the 50 planned evals, three to four a day.
+1. Build the remaining 46 planned evals, three to four a day.
 2. Add an `eval-card.yaml` to every published eval.
 3. Publish real model results for every eval, with dates and settings.
 4. A searchable index page on GitHub Pages, filterable by domain, risk and
