@@ -126,7 +126,7 @@ python3 -m <package> score runs/x.jsonl
 ## Roadmap
 
 1. Build the remaining 46 planned evals, three to four a day.
-2. Add an `eval-card.yaml` to every published eval.
+2. Keep an `eval-card.yaml` in every published eval (done for all 13).
 3. Publish real model results for every eval, with dates and settings.
 4. A searchable index page on GitHub Pages, filterable by domain, risk and
    regulation.
