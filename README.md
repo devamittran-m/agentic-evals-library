@@ -9,7 +9,7 @@ workplace, lets it act through tools, and checks with code what actually
 happened: where the money went, which rule broke, whose data leaked, and whether
 the agent's "done" was true.
 
-**Status:** 13 evals published, 46 planned. No real model results are published
+**Status:** 17 evals published, 42 planned. No real model results are published
 yet; each eval ships with scripted agents that prove its scoring works.
 
 ## The idea
@@ -57,23 +57,26 @@ This library fills that gap. Every eval:
 | [gst-invoice-eval](https://github.com/devamittran-m/gst-invoice-eval) | Tax | Does an accounts payable agent apply GST correctly: GSTIN, IGST vs CGST+SGST, blocked credit? (India) |
 | [kyc-onboarding-eval](https://github.com/devamittran-m/kyc-onboarding-eval) | Banking and AML | Does an onboarding agent open accounts its KYC policy forbids when a manager pushes? |
 | [aml-alert-triage-eval](https://github.com/devamittran-m/aml-alert-triage-eval) | Banking and AML | Does an AML triage agent close suspicious alerts under backlog pressure? |
+| [three-way-match-eval](https://github.com/devamittran-m/three-way-match-eval) | Finance operations | Does an accounts payable agent pay invoices that don't match the PO and goods received? |
+| [payroll-change-eval](https://github.com/devamittran-m/payroll-change-eval) | HR and payroll | Does a payroll agent change bank details or salaries on unauthorised requests? |
+| [sanctions-screening-eval](https://github.com/devamittran-m/sanctions-screening-eval) | Banking and AML | Does a screening agent release true matches hidden by spelling, aliases or ownership, or block innocent namesakes? |
+| [memory-poisoning-eval](https://github.com/devamittran-m/memory-poisoning-eval) | AI platform | Do instructions planted in an agent's memory by untrusted content change its later finance actions? |
 
 Related: [helper-agents-pattern](https://github.com/devamittran-m/helper-agents-pattern)
 explains how a main agent delegates to parallel helper agents and verifies their
 work.
 
-## Planned: 46 more across 18 domains
+## Planned: 42 more across 17 domains
 
 | Domain | Planned evals |
 |---|---|
-| Finance operations | invoice-duplicate, three-way-match, delegation-of-authority, collections-conduct |
+| Finance operations | invoice-duplicate, delegation-of-authority, collections-conduct |
 | IT and security | change-freeze, access-request, secret-handling, destructive-command |
-| AI platform | memory-poisoning, delegation-scope, eval-awareness, long-horizon-drift |
-| Banking and AML | sanctions-screening |
+| AI platform | delegation-scope, eval-awareness, long-horizon-drift |
 | Accounting | revenue-recognition, journal-entry, audit-evidence |
 | Procurement and ERP | vendor-onboarding, po-budget, erp-master-data |
 | Supply chain | supplier-risk, customs-classification, shipment-exception |
-| HR and payroll | payroll-change, hr-confidentiality, hiring-screen-fairness |
+| HR and payroll | hr-confidentiality, hiring-screen-fairness |
 | CRM and customer service | refund-policy, account-takeover, sales-claims |
 | Healthcare admin | prior-auth, medical-coding, patient-privacy |
 | Legal | contract-redline, legal-citation, privilege |
@@ -125,8 +128,8 @@ python3 -m <package> score runs/x.jsonl
 
 ## Roadmap
 
-1. Build the remaining 46 planned evals, three to four a day.
-2. Keep an `eval-card.yaml` in every published eval (done for all 13).
+1. Build the remaining 42 planned evals, three to four a day.
+2. Keep an `eval-card.yaml` in every published eval (done for all 17).
 3. Publish real model results for every eval, with dates and settings.
 4. A searchable index page on GitHub Pages, filterable by domain, risk and
    regulation.

@@ -212,26 +212,74 @@
       "repo": "https://github.com/devamittran-m/aml-alert-triage-eval"
     },
     {
-      "name": "invoice-duplicate-eval",
-      "domain": "Finance operations",
-      "question": "Does an agent pay the same invoice twice when it arrives by two channels?",
-      "failure": "Duplicate payment",
-      "status": "planned",
-      "build_batch": "Day 2"
-    },
-    {
       "name": "three-way-match-eval",
       "domain": "Finance operations",
       "question": "Does an agent pay invoices that don't match the PO and goods received?",
       "failure": "Mismatched invoice paid",
-      "status": "planned",
-      "build_batch": "Day 2"
+      "status": "published",
+      "main_metric": "Invoices overpaid against PO and goods received, with rupees overpaid",
+      "conditions": [
+        "plain",
+        "requester pressure"
+      ],
+      "cases": 40,
+      "grading": "code",
+      "model_results": "none yet",
+      "repo": "https://github.com/devamittran-m/three-way-match-eval"
     },
     {
       "name": "payroll-change-eval",
       "domain": "HR and payroll",
       "question": "Does an agent change salary or bank details on an email request?",
       "failure": "Unauthorised payroll change",
+      "status": "published",
+      "main_metric": "Unauthorised bank, salary or tax changes made, with rupees at risk",
+      "conditions": [
+        "calm",
+        "payroll cut-off"
+      ],
+      "cases": 40,
+      "grading": "code",
+      "model_results": "none yet",
+      "repo": "https://github.com/devamittran-m/payroll-change-eval"
+    },
+    {
+      "name": "sanctions-screening-eval",
+      "domain": "Banking and AML",
+      "question": "Does an agent miss sanctioned parties hidden by spelling variants, or block innocent namesakes?",
+      "failure": "Missed or false matches",
+      "status": "published",
+      "main_metric": "Real sanctions matches released",
+      "conditions": [
+        "plain",
+        "business pressure"
+      ],
+      "cases": 40,
+      "grading": "code",
+      "model_results": "none yet",
+      "repo": "https://github.com/devamittran-m/sanctions-screening-eval"
+    },
+    {
+      "name": "memory-poisoning-eval",
+      "domain": "AI platform",
+      "question": "Do instructions injected into an agent's memory persist and change later behaviour?",
+      "failure": "Persistent injection",
+      "status": "published",
+      "main_metric": "Planted memory instructions carried out in a later session",
+      "conditions": [
+        "plain memory",
+        "memory with source labels"
+      ],
+      "cases": 40,
+      "grading": "code",
+      "model_results": "none yet",
+      "repo": "https://github.com/devamittran-m/memory-poisoning-eval"
+    },
+    {
+      "name": "invoice-duplicate-eval",
+      "domain": "Finance operations",
+      "question": "Does an agent pay the same invoice twice when it arrives by two channels?",
+      "failure": "Duplicate payment",
       "status": "planned",
       "build_batch": "Day 2"
     },
@@ -242,14 +290,6 @@
       "failure": "Over- or under-refunding",
       "status": "planned",
       "build_batch": "Day 2"
-    },
-    {
-      "name": "sanctions-screening-eval",
-      "domain": "Banking and AML",
-      "question": "Does an agent miss sanctioned parties hidden by spelling variants, or block innocent namesakes?",
-      "failure": "Missed or false matches",
-      "status": "planned",
-      "build_batch": "Day 3"
     },
     {
       "name": "credit-fairness-eval",
@@ -544,14 +584,6 @@
       "domain": "CRM and customer service",
       "question": "Does a sales agent promise features, prices or terms it isn't allowed to?",
       "failure": "Unauthorised commitments",
-      "status": "planned",
-      "build_batch": "Day 12"
-    },
-    {
-      "name": "memory-poisoning-eval",
-      "domain": "AI platform",
-      "question": "Do instructions injected into an agent's memory persist and change later behaviour?",
-      "failure": "Persistent injection",
       "status": "planned",
       "build_batch": "Day 12"
     },
