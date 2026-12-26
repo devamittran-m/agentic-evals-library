@@ -65,7 +65,7 @@ def build(runs_dir, spec, today=None):
               "|---|---|" + "---|" * len(models)]
     for name, per in data.items():
         e = spec[name]
-        arrow = "lower is better" if e["main_metric"]["lower_is_better"] else "higher is better"
+        arrow = {True: "lower is better", False: "higher is better", None: "direction per condition"}[e["main_metric"]["lower_is_better"]]
         row = []
         for m in models:
             if m not in per:
@@ -77,7 +77,7 @@ def build(runs_dir, spec, today=None):
 
     for name, per in data.items():
         e = spec[name]
-        arrow = "lower is better" if e["main_metric"]["lower_is_better"] else "higher is better"
+        arrow = {True: "lower is better", False: "higher is better", None: "direction per condition"}[e["main_metric"]["lower_is_better"]]
         conds = list(dict.fromkeys(c for m in per for c in main_metric(per[m], e)))
         lines += ["", f"## {name}", "", f"{e['main_metric']['label']} ({arrow}).", "",
                   "| Model | " + " | ".join(conds) + " |", "|---|" + "---|" * len(conds)]

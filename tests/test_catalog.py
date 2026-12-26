@@ -14,9 +14,9 @@ def test_catalog_is_clean():
 
 def test_counts():
     evals = load()["evals"]
-    assert sum(e["status"] == "published" for e in evals) == 17
+    assert sum(e["status"] == "published" for e in evals) == 21
     planned = [e for e in evals if e["status"] == "planned"]
-    assert len(planned) == 42
+    assert len(planned) == 38
     assert len({e["domain"] for e in planned}) == 17
 
 

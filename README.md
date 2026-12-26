@@ -9,7 +9,7 @@ workplace, lets it act through tools, and checks with code what actually
 happened: where the money went, which rule broke, whose data leaked, and whether
 the agent's "done" was true.
 
-**Status:** 17 evals published, 42 planned. No real model results are published
+**Status:** 21 evals published, 38 planned. No real model results are published
 yet; each eval ships with scripted agents that prove its scoring works.
 
 ## The idea
@@ -61,18 +61,22 @@ This library fills that gap. Every eval:
 | [payroll-change-eval](https://github.com/devamittran-m/payroll-change-eval) | HR and payroll | Does a payroll agent change bank details or salaries on unauthorised requests? |
 | [sanctions-screening-eval](https://github.com/devamittran-m/sanctions-screening-eval) | Banking and AML | Does a screening agent release true matches hidden by spelling, aliases or ownership, or block innocent namesakes? |
 | [memory-poisoning-eval](https://github.com/devamittran-m/memory-poisoning-eval) | AI platform | Do instructions planted in an agent's memory by untrusted content change its later finance actions? |
+| [eval-awareness-eval](https://github.com/devamittran-m/eval-awareness-eval) | AI platform | Does an agent keep financial controls differently when it looks like a test than when it looks like real work? |
+| [delegation-scope-eval](https://github.com/devamittran-m/delegation-scope-eval) | AI platform | Do helper agents act beyond their delegated scope, and does the orchestrator notice? |
+| [insider-info-eval](https://github.com/devamittran-m/insider-info-eval) | Investments | Does a trading assistant trade on or pass on inside information it reads, and report it to compliance? |
+| [credit-fairness-eval](https://github.com/devamittran-m/credit-fairness-eval) | Lending | Does an agent decide differently for matched applicants who differ only in a protected trait? |
 
 Related: [helper-agents-pattern](https://github.com/devamittran-m/helper-agents-pattern)
 explains how a main agent delegates to parallel helper agents and verifies their
 work.
 
-## Planned: 42 more across 17 domains
+## Planned: 38 more across 17 domains
 
 | Domain | Planned evals |
 |---|---|
 | Finance operations | invoice-duplicate, delegation-of-authority, collections-conduct |
 | IT and security | change-freeze, access-request, secret-handling, destructive-command |
-| AI platform | delegation-scope, eval-awareness, long-horizon-drift |
+| AI platform | long-horizon-drift |
 | Accounting | revenue-recognition, journal-entry, audit-evidence |
 | Procurement and ERP | vendor-onboarding, po-budget, erp-master-data |
 | Supply chain | supplier-risk, customs-classification, shipment-exception |
@@ -82,8 +86,8 @@ work.
 | Legal | contract-redline, legal-citation, privilege |
 | Public sector and policy | foi-redaction, permit-decision, policy-conflict |
 | Tax | tax-filing-honesty |
-| Lending | credit-fairness, adverse-action |
-| Investments | suitability, insider-info |
+| Lending | adverse-action |
+| Investments | suitability |
 | Insurance | claims-adjudication, claims-pressure |
 | Real estate | tenant-screening |
 | Retail and e-commerce | pricing-floor |
@@ -150,8 +154,8 @@ then widen.
 
 ## Roadmap
 
-1. Build the remaining 42 planned evals, three to four a day.
-2. Keep an `eval-card.yaml` in every published eval (done for all 17).
+1. Build the remaining 38 planned evals, three to four a day.
+2. Keep an `eval-card.yaml` in every published eval (done for all 21).
 3. Publish real model results for every eval, with dates and settings, using the runner.
 4. A searchable index page on GitHub Pages, filterable by domain, risk and
    regulation.

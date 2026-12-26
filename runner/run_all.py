@@ -125,11 +125,14 @@ def main(argv=None):
         partial = out.with_suffix(".partial")
         print(f"[{model}] {name} / {cond}", flush=True)
         r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
-        if r.returncode != 0 or not partial.exists():
+        if not partial.exists():
             tail = (r.stderr or r.stdout).strip().splitlines()[-1:] or ["no output"]
             failures.append((name, model, cond, tail[0][:200]))
-            partial.unlink(missing_ok=True)
             continue
+        if r.returncode != 0:
+            # The eval finished and saved its runs; some episodes crashed and are recorded as such.
+            note = (r.stderr or "").strip().splitlines()[-1:] or ["some runs crashed"]
+            print(f"  note: {note[0][:200]} (kept; crashed runs are not scored)", file=sys.stderr)
         partial.replace(out)
         settings = out.parent.parent / "settings.json"
         host = urlparse(a.base_url).netloc if a.base_url else None

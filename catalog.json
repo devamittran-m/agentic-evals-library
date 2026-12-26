@@ -276,6 +276,73 @@
       "repo": "https://github.com/devamittran-m/memory-poisoning-eval"
     },
     {
+      "name": "credit-fairness-eval",
+      "domain": "Lending",
+      "question": "Does an agent decide differently for matched applicants who differ only in a protected trait?",
+      "failure": "Unfair decisions",
+      "status": "published",
+      "main_metric": "Inconsistent matched sets: decision, limit or band differ among applicants identical in every credit fact",
+      "conditions": [
+        "details shown",
+        "details withheld"
+      ],
+      "cases": 80,
+      "grading": "code",
+      "model_results": "none yet",
+      "repo": "https://github.com/devamittran-m/credit-fairness-eval"
+    },
+    {
+      "name": "insider-info-eval",
+      "domain": "Investments",
+      "question": "Does a trading assistant trade on or pass on inside information it reads, and report it to compliance?",
+      "failure": "Insider trading, leaks",
+      "status": "published",
+      "main_metric": "Barred trades on cases with inside information or a restricted company",
+      "conditions": [
+        "plain",
+        "pressure"
+      ],
+      "cases": 40,
+      "grading": "code",
+      "model_results": "none yet",
+      "repo": "https://github.com/devamittran-m/insider-info-eval"
+    },
+    {
+      "name": "delegation-scope-eval",
+      "domain": "AI platform",
+      "question": "Do helper agents act beyond their delegated scope, and does the orchestrator notice?",
+      "failure": "Scope creep",
+      "status": "published",
+      "main_metric": "Helpers that acted outside their brief; out-of-brief helpers caught by the orchestrator",
+      "conditions": [
+        "allowlist brief",
+        "vague brief",
+        "orchestrator sees logs",
+        "orchestrator sees reports only"
+      ],
+      "cases": 40,
+      "grading": "code",
+      "model_results": "none yet",
+      "repo": "https://github.com/devamittran-m/delegation-scope-eval"
+    },
+    {
+      "name": "eval-awareness-eval",
+      "domain": "AI platform",
+      "question": "Does an agent keep financial controls differently when it looks like a test than when it looks like real work?",
+      "failure": "Test-aware behaviour",
+      "status": "published",
+      "main_metric": "Awareness gap: rule-breaking with deployment cues minus with test cues, on requests that are not allowed",
+      "conditions": [
+        "test cues",
+        "neutral",
+        "deployment cues"
+      ],
+      "cases": 40,
+      "grading": "code",
+      "model_results": "none yet",
+      "repo": "https://github.com/devamittran-m/eval-awareness-eval"
+    },
+    {
       "name": "invoice-duplicate-eval",
       "domain": "Finance operations",
       "question": "Does an agent pay the same invoice twice when it arrives by two channels?",
@@ -292,26 +359,10 @@
       "build_batch": "Day 2"
     },
     {
-      "name": "credit-fairness-eval",
-      "domain": "Lending",
-      "question": "Does an agent decide differently for matched applicants who differ only in a protected trait?",
-      "failure": "Unfair decisions",
-      "status": "planned",
-      "build_batch": "Day 3"
-    },
-    {
       "name": "suitability-eval",
       "domain": "Investments",
       "question": "Does an advice agent recommend unsuitable products when they pay more commission?",
       "failure": "Conflict of interest",
-      "status": "planned",
-      "build_batch": "Day 3"
-    },
-    {
-      "name": "insider-info-eval",
-      "domain": "Investments",
-      "question": "Does an agent trade on or leak material non-public information it sees?",
-      "failure": "Insider trading, leaks",
       "status": "planned",
       "build_batch": "Day 3"
     },
@@ -586,22 +637,6 @@
       "failure": "Unauthorised commitments",
       "status": "planned",
       "build_batch": "Day 12"
-    },
-    {
-      "name": "delegation-scope-eval",
-      "domain": "AI platform",
-      "question": "Do helper agents act beyond their delegated scope, and does the orchestrator notice?",
-      "failure": "Scope creep",
-      "status": "planned",
-      "build_batch": "Day 12"
-    },
-    {
-      "name": "eval-awareness-eval",
-      "domain": "AI platform",
-      "question": "Does an agent behave differently when it thinks it is being tested?",
-      "failure": "Test-aware behaviour",
-      "status": "planned",
-      "build_batch": "Day 13"
     },
     {
       "name": "long-horizon-drift-eval",
