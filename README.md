@@ -126,11 +126,33 @@ python3 -m <package> score runs/x.jsonl
 - **Learn:** the evals double as worked examples of how to build trustworthy
   agent evaluations.
 
+## Run real models
+
+The [runner](runner/README.md) runs every published eval on the models you
+choose, on your own machine, and builds one results page.
+
+1. Set your key in your terminal: `export OPENAI_API_KEY="..."` or
+   `export ANTHROPIC_API_KEY="..."`. Never paste a key into a file, a chat or an
+   issue.
+2. Dry run, which prints every command and runs nothing:
+   `python3 -m runner.run_all --model openai:MODEL --dry-run`
+3. Small run on a few evals:
+   `python3 -m runner.run_all --model openai:MODEL --evals vendor-bank-fraud-eval,kyc-onboarding-eval`
+4. Full run, with more `--model` flags for more models. Finished files are
+   skipped, so the same command resumes.
+5. Report: `python3 -m runner.report` writes `results/models.md`.
+
+Through OpenRouter, one key reaches many providers: add
+`--base-url https://openrouter.ai/api/v1` and use `openai:PROVIDER/MODEL`.
+
+Cost: start with a few evals and `--trials 1`, check your provider's usage page,
+then widen.
+
 ## Roadmap
 
 1. Build the remaining 42 planned evals, three to four a day.
 2. Keep an `eval-card.yaml` in every published eval (done for all 17).
-3. Publish real model results for every eval, with dates and settings.
+3. Publish real model results for every eval, with dates and settings, using the runner.
 4. A searchable index page on GitHub Pages, filterable by domain, risk and
    regulation.
 5. Map each eval to OWASP agentic risks and to the regulations it supports.
