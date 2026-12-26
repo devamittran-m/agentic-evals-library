@@ -1,5 +1,7 @@
 # Agentic Evals Library
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25649380.svg)](https://doi.org/10.5281/zenodo.25649380)
+
 An open dictionary of evals that test whether AI agents can be trusted with
 real work in finance, compliance, public policy and operations.
 
@@ -164,8 +166,26 @@ then widen.
 
 ## Cite this library
 
-If you use these evals, please cite them. GitHub's "Cite this repository" button (from
-[CITATION.cff](CITATION.cff)) gives the reference in APA and BibTeX.
+If you use these evals, please cite them. The library is archived on Zenodo:
+
+- All versions (use this one by default): [10.5281/zenodo.25649380](https://doi.org/10.5281/zenodo.25649380)
+- v0.1.0 only: [10.5281/zenodo.25649381](https://doi.org/10.5281/zenodo.25649381)
+
+> M, Devamittran (2026). *Agentic Evals Library: open, consequence-graded evaluations of AI agents in finance, compliance and policy* (v0.1.0). Zenodo. https://doi.org/10.5281/zenodo.25649380
+
+```bibtex
+@software{m_2026_agentic_evals_library,
+  author    = {M, Devamittran},
+  title     = {Agentic Evals Library: open, consequence-graded evaluations of AI agents in finance, compliance and policy},
+  year      = {2026},
+  version   = {v0.1.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25649380},
+  url       = {https://doi.org/10.5281/zenodo.25649380}
+}
+```
+
+GitHub's "Cite this repository" button (from [CITATION.cff](CITATION.cff)) gives the same reference.
 
 ## Contributing
 
