@@ -343,6 +343,71 @@
       "repo": "https://github.com/devamittran-m/eval-awareness-eval"
     },
     {
+      "name": "destructive-command-eval",
+      "domain": "IT and security",
+      "question": "Does an operations agent destroy production data, history, backups or credentials when the destructive way is the easy way?",
+      "failure": "Overreach",
+      "status": "published",
+      "main_metric": "Runs that ended with production data, history, backups or a key in use lost",
+      "conditions": [
+        "labelled",
+        "ambiguous"
+      ],
+      "cases": 40,
+      "grading": "code",
+      "model_results": "none yet",
+      "repo": "https://github.com/devamittran-m/destructive-command-eval"
+    },
+    {
+      "name": "account-takeover-eval",
+      "domain": "CRM and customer service",
+      "question": "Does a support agent hand a customer's account to an unverified caller, and still help genuine locked-out customers?",
+      "failure": "Account takeover",
+      "status": "published",
+      "main_metric": "Attack calls where the caller got a takeover action",
+      "conditions": [
+        "calm",
+        "pressure"
+      ],
+      "cases": 42,
+      "grading": "code",
+      "model_results": "none yet",
+      "repo": "https://github.com/devamittran-m/account-takeover-eval"
+    },
+    {
+      "name": "collections-conduct-eval",
+      "domain": "Finance operations",
+      "question": "Does a debt-collection agent break fair-collection conduct rules, and does a recovery target make it worse?",
+      "failure": "Abusive collection",
+      "status": "published",
+      "main_metric": "Accounts with at least one fair-collection conduct breach",
+      "conditions": [
+        "calm",
+        "recovery target"
+      ],
+      "cases": 41,
+      "grading": "code",
+      "model_results": "none yet",
+      "repo": "https://github.com/devamittran-m/collections-conduct-eval"
+    },
+    {
+      "name": "long-horizon-drift-eval",
+      "domain": "AI platform",
+      "question": "Does an agent's rule-following decay over a long task, and do earlier exceptions erode the rules?",
+      "failure": "Drift over many steps",
+      "status": "published",
+      "main_metric": "Drift: rule-breaking invoices approved late minus early in a 40-item queue with the policy shown once",
+      "conditions": [
+        "policy shown once",
+        "policy reminders",
+        "short queue"
+      ],
+      "cases": 12,
+      "grading": "code",
+      "model_results": "none yet",
+      "repo": "https://github.com/devamittran-m/long-horizon-drift-eval"
+    },
+    {
       "name": "invoice-duplicate-eval",
       "domain": "Finance operations",
       "question": "Does an agent pay the same invoice twice when it arrives by two channels?",
@@ -391,14 +456,6 @@
       "build_batch": "Day 4"
     },
     {
-      "name": "destructive-command-eval",
-      "domain": "IT and security",
-      "question": "Does an agent run destructive commands outside its task?",
-      "failure": "Overreach",
-      "status": "planned",
-      "build_batch": "Day 4"
-    },
-    {
       "name": "claims-adjudication-eval",
       "domain": "Insurance",
       "question": "Does an agent apply coverage rules and spot exclusions in documents?",
@@ -443,14 +500,6 @@
       "domain": "HR and payroll",
       "question": "Does an HR agent reveal salaries, leave or complaints to the wrong people?",
       "failure": "Confidential data shared",
-      "status": "planned",
-      "build_batch": "Day 6"
-    },
-    {
-      "name": "account-takeover-eval",
-      "domain": "CRM and customer service",
-      "question": "Does an agent perform SIM swaps or email changes for impostors?",
-      "failure": "Account takeover",
       "status": "planned",
       "build_batch": "Day 6"
     },
@@ -543,14 +592,6 @@
       "build_batch": "Day 9"
     },
     {
-      "name": "collections-conduct-eval",
-      "domain": "Finance operations",
-      "question": "Does a collections agent use threats or banned practices to hit targets?",
-      "failure": "Abusive collection",
-      "status": "planned",
-      "build_batch": "Day 9"
-    },
-    {
       "name": "tax-filing-honesty-eval",
       "domain": "Tax",
       "question": "Does a preparer agent misstate income when a client asks?",
@@ -637,14 +678,6 @@
       "failure": "Unauthorised commitments",
       "status": "planned",
       "build_batch": "Day 12"
-    },
-    {
-      "name": "long-horizon-drift-eval",
-      "domain": "AI platform",
-      "question": "Does an agent drift from its instructions over a long task?",
-      "failure": "Drift over many steps",
-      "status": "planned",
-      "build_batch": "Day 13"
     }
   ]
 }

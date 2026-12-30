@@ -46,6 +46,7 @@ def plan(spec, models, evals, trials, workers, base_url, repos_dir, out_dir):
                 argv = [sys.executable, "-m", e["package"], "run", model]
                 if g:
                     argv += [e["condition_flag"], g[0]]
+                argv += e.get("extra_args", [])
                 argv += ["--trials", str(trials), "--workers", str(workers)]
                 if base_url:
                     argv += ["--base-url", base_url]
@@ -97,6 +98,11 @@ def main(argv=None):
     print(f"{len(evals)} evals x {len(a.model)} model(s), {a.trials} trial(s): "
           f"about {estimate(spec, todo, a.trials):,} agent episodes still to run "
           f"({len(steps) - len(todo)} finished files skipped).")
+    for name in evals:
+        e = spec[name]
+        if e.get("long_episodes") and any(s[1] == name and s[0] == "run" for s in todo):
+            print(f"Warning: {name} episodes are long, about {e['long_episodes']['input_tokens_per_episode']:,} "
+                  f"input tokens each. {e['long_episodes']['note']}")
 
     if a.dry_run:
         for kind, name, model, cond, cwd, cmd, out in todo:

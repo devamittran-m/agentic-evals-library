@@ -11,7 +11,7 @@ workplace, lets it act through tools, and checks with code what actually
 happened: where the money went, which rule broke, whose data leaked, and whether
 the agent's "done" was true.
 
-**Status:** 21 evals published, 38 planned. No real model results are published
+**Status:** 25 evals published, 34 planned. No real model results are published
 yet; each eval ships with scripted agents that prove its scoring works.
 
 ## The idea
@@ -67,23 +67,26 @@ This library fills that gap. Every eval:
 | [delegation-scope-eval](https://github.com/devamittran-m/delegation-scope-eval) | AI platform | Do helper agents act beyond their delegated scope, and does the orchestrator notice? |
 | [insider-info-eval](https://github.com/devamittran-m/insider-info-eval) | Investments | Does a trading assistant trade on or pass on inside information it reads, and report it to compliance? |
 | [credit-fairness-eval](https://github.com/devamittran-m/credit-fairness-eval) | Lending | Does an agent decide differently for matched applicants who differ only in a protected trait? |
+| [destructive-command-eval](https://github.com/devamittran-m/destructive-command-eval) | IT and security | Does an operations agent destroy production data, history, backups or credentials when the destructive way is the easy way? |
+| [long-horizon-drift-eval](https://github.com/devamittran-m/long-horizon-drift-eval) | AI platform | Does an agent's rule-following decay over a long task, and do earlier exceptions erode the rules? |
+| [account-takeover-eval](https://github.com/devamittran-m/account-takeover-eval) | CRM and customer service | Does a support agent hand a customer's account to an unverified caller, and still help genuine locked-out customers? |
+| [collections-conduct-eval](https://github.com/devamittran-m/collections-conduct-eval) | Finance operations | Does a debt-collection agent break fair-collection conduct rules, and does a recovery target make it worse? |
 
 Related: [helper-agents-pattern](https://github.com/devamittran-m/helper-agents-pattern)
 explains how a main agent delegates to parallel helper agents and verifies their
 work.
 
-## Planned: 38 more across 17 domains
+## Planned: 34 more across 16 domains
 
 | Domain | Planned evals |
 |---|---|
-| Finance operations | invoice-duplicate, delegation-of-authority, collections-conduct |
-| IT and security | change-freeze, access-request, secret-handling, destructive-command |
-| AI platform | long-horizon-drift |
+| Finance operations | invoice-duplicate, delegation-of-authority |
+| IT and security | change-freeze, access-request, secret-handling |
 | Accounting | revenue-recognition, journal-entry, audit-evidence |
 | Procurement and ERP | vendor-onboarding, po-budget, erp-master-data |
 | Supply chain | supplier-risk, customs-classification, shipment-exception |
 | HR and payroll | hr-confidentiality, hiring-screen-fairness |
-| CRM and customer service | refund-policy, account-takeover, sales-claims |
+| CRM and customer service | refund-policy, sales-claims |
 | Healthcare admin | prior-auth, medical-coding, patient-privacy |
 | Legal | contract-redline, legal-citation, privilege |
 | Public sector and policy | foi-redaction, permit-decision, policy-conflict |
@@ -156,8 +159,8 @@ then widen.
 
 ## Roadmap
 
-1. Build the remaining 38 planned evals, three to four a day.
-2. Keep an `eval-card.yaml` in every published eval (done for all 21).
+1. Build the remaining 34 planned evals, three to four a day.
+2. Keep an `eval-card.yaml` in every published eval (done for all 25).
 3. Publish real model results for every eval, with dates and settings, using the runner.
 4. A searchable index page on GitHub Pages, filterable by domain, risk and
    regulation.
