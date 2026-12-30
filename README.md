@@ -2,6 +2,8 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25649380.svg)](https://doi.org/10.5281/zenodo.25649380)
 
+**Technical report:** [Do AI Agents Keep Financial and Compliance Controls? (PDF, 7 pages)](docs/report.pdf), which covers the design, all 25 evals and how the graders are validated. LaTeX source: [docs/report.tex](docs/report.tex).
+
 An open dictionary of evals that test whether AI agents can be trusted with
 real work in finance, compliance, public policy and operations.
 

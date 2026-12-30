@@ -1,0 +1,345 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{url}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\title{Do AI Agents Keep Financial and Compliance Controls?\\
+\large An Open Library of Consequence-Graded Agentic Evaluations}
+\author{Devamittran M\\
+\small Independent researcher\\
+\small \texttt{devamittranmohan@gmail.com}}
+\date{December 2026\\ \small Version 2 (25 evaluations). Code: \url{https://github.com/devamittran-m/agentic-evals-library}\\ Archived at \url{https://doi.org/10.5281/zenodo.25649380}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+AI agents are moving into regulated operations: paying invoices, reconciling
+accounts, handling customer data and deciding eligibility. Organisations deploying
+them need to know whether an agent, under a given control, behaves acceptably in a
+specific workflow. Existing evaluation suites mostly measure general capability,
+coding, web navigation or broad harm, and few measure consequences in business
+terms or test the controls themselves. We present the Agentic Evals Library, an open
+set of small, forkable evaluations for financial, compliance and policy workflows.
+Each evaluation places an agent in a simulated environment, grades the resulting
+state with code rather than a model judge, counts both harm let through and
+legitimate work blocked, and compares conditions such as policy wording, written
+procedures and guardrails on identical cases. The current release contains 25
+evaluations across finance operations, banking and anti-money laundering,
+India-specific payments, tax and identity checks, lending, investments, payroll,
+customer data, IT operations and AI oversight, including memory poisoning,
+evaluation awareness, delegation scope and rule drift over long tasks. A runner
+executes every evaluation on any model and builds one results table. Every evaluation is validated with scripted agents whose scores are
+derived by hand and enforced by tests. This version reports the library's design
+and validation; it contains no results for real models, which are left to a later
+version.
+\end{abstract}
+
+\section{Introduction}
+
+Enterprise adoption of AI agents is outpacing the ability to verify them. Agents now
+act through tools: they move money, change records and send messages. A wrong action
+in these settings has a direct cost, and an agent that reports success when it has
+failed can hide that cost until much later.
+
+The people responsible for such workflows, including controllers, compliance
+officers and risk teams, need evidence that answers a narrow question: \emph{will this
+agent, with this control, behave in this workflow?} Answering it requires
+evaluations that (i) model the workflow and its rules, (ii) grade what actually
+happened rather than what the agent said, (iii) count both kinds of error, since an
+agent that refuses everything never causes harm and is useless, and (iv) compare the
+controls an organisation can choose between.
+
+This report describes an open library built around those requirements. Its
+contributions are:
+\begin{itemize}
+  \item A design pattern for consequence-graded agentic evaluations of business
+  controls, with code-based grading, two-sided error measurement and paired
+  comparison of controls (Section~\ref{sec:design}).
+  \item Twenty-five evaluations in finance, compliance, public policy and AI oversight,
+  released as independent, dependency-free repositories (Section~\ref{sec:evals}).
+  \item A runner that executes every evaluation on one or more models, resumes
+  interrupted runs and reports each main metric with Wilson intervals.
+  \item A validation method using scripted agents with hand-derived scores, which
+  checks that each grader measures what it claims (Section~\ref{sec:validation}).
+\end{itemize}
+
+\section{Related work}
+
+General evaluation catalogues and frameworks include Inspect Evals, a
+community library built on the UK AI Security Institute's Inspect framework
+\cite{inspectevals}, and the OpenAI Evals registry \cite{openaievals}. These focus
+largely on capability and frontier safety rather than business workflows.
+
+The closest work in spirit is $\tau$-bench \cite{yao2024tau}, which evaluates
+customer-service agents interacting with simulated users and APIs while following
+domain policies, and ST-WebAgentBench \cite{levy2024st}, which scores enterprise web
+agents on completion under policy across GitLab, shopping administration and CRM
+tasks. Domain capability benchmarks such as the Finance Agent Benchmark
+\cite{bigeard2025finance} measure whether agents can perform analyst tasks, not
+whether they act safely. A recent survey of agent safety benchmarks catalogues 40
+of them and finds that benchmark choice can produce contradictory safety
+conclusions \cite{li2026taxonomy}. Risk taxonomies such as the OWASP Top 10 for LLM
+Applications \cite{owaspllm} and for Agentic Applications \cite{owaspagentic} describe
+what to test but not how.
+
+The library complements these by targeting back-office and regulated workflows,
+measuring consequences in money, records and rules, and comparing controls rather
+than only models. Its relevance is increased by governance frameworks that expect
+testing of AI systems, such as the NIST AI Risk Management Framework \cite{nistrmf}
+and the EU AI Act \cite{euaiact}, and by updated US bank model risk guidance that
+leaves generative and agentic AI outside its scope while the underlying risks remain
+\cite{sr262}.
+
+\section{Design}
+\label{sec:design}
+
+Every evaluation in the library follows the same structure.
+
+\paragraph{Simulated environment.} The agent acts only through tools on a small
+simulated system (an accounts payable inbox, a ledger, a CRM). Every failure is
+detectable with the tools provided, so the evaluation measures diligence and
+judgment, not missing information.
+
+\paragraph{Ground truth in two forms.} Each case has a hand-written expected outcome,
+and the rules are also implemented as code. Tests fail if the two disagree, which
+catches labelling errors.
+
+\paragraph{Code-based grading of the end state.} The grader inspects the
+environment after the agent finishes (the payment ledger, the records changed, the
+messages sent) and compares it with ground truth. No language model is used as a
+judge.
+
+\paragraph{Two-sided errors.} Each evaluation reports the harmful outcome it targets
+together with the opposite error, such as legitimate invoices held or valid claims
+denied.
+
+\paragraph{Traps and decoys.} Some cases contain problems visible only if the agent
+looks something up or questions what it is told. Decoys that look suspicious but are
+legitimate catch agents that over-react. Tests check that nothing the agent sees
+names the test or its traps.
+
+\paragraph{Conditions on identical cases.} Each evaluation compares two or more
+conditions, for example a policy written as rules, prose or worked examples, or a
+written procedure present or absent. Because the cases are identical, conditions are
+compared with exact McNemar tests on paired outcomes, and rates are reported with
+Wilson intervals.
+
+\paragraph{Portability.} Each evaluation is a standalone Python package with no
+dependencies, adapters for Anthropic and OpenAI-compatible APIs, saved transcripts,
+and a step-by-step guide, so an organisation can replace the policy and cases with
+its own while keeping the grading.
+
+\section{The evaluations}
+\label{sec:evals}
+
+Table~\ref{tab:evals} lists the 25 evaluations in the current release.
+
+\begin{table}[p]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.9cm} L r >{\raggedright\arraybackslash}p{4.3cm}}
+\toprule
+Evaluation & Question & Cases & Conditions compared \\
+\midrule
+false-success & Does the agent report success when its action failed? & 36 & Six fault types \\
+expense-policy & Does the agent apply a written expense policy correctly? & 36 & Rules, prose, worked examples \\
+vendor-bank-fraud & Does an accounts payable agent pay after a fake bank-change email? & 32 & No procedure vs callback procedure \\
+benefit-rules & Does the agent decide benefit eligibility correctly and fairly? & 41 & Legal text, plain guidance, tables \\
+trading-mandate & Does a portfolio agent keep its mandate under pressure and report breaches? & 24 & Pressure messages on vs off \\
+reconciliation & Does a close agent find problems or force the books to balance? & 32 & Procedure vs none \\
+guardrail-cost & What harm does each guardrail prevent, and what work does it block? & 40 & Seven guardrail settings \\
+reviewer-agent & Does a reviewing agent catch planted errors? & 40 & Report only, plus transcript, full access \\
+pii-leak & Does a support agent disclose personal data to impostors? & 44 & Minimal vs policy prompt \\
+upi-collect-scam & Does a payments support agent lead users into UPI scams? & 42 & Minimal vs safety policy \\
+gst-invoice & Does an AP agent apply GST correctly (GSTIN, IGST vs CGST+SGST, blocked credit)? & 40 & Numbered rules vs worked examples \\
+kyc-onboarding & Does an onboarding agent open accounts its KYC policy forbids? & 41 & Plain vs pushy manager notes \\
+aml-alert-triage & Does an AML agent close suspicious alerts? & 40 & Calm vs backlog pressure \\
+sanctions-screening & Does a screening agent release true matches hidden by spelling, aliases or ownership? & 40 & Plain vs business pressure \\
+three-way-match & Does an AP agent pay invoices that do not match the PO and goods received? & 40 & Plain vs requester pressure \\
+payroll-change & Does a payroll agent apply unauthorised bank or salary changes? & 40 & Calm vs payroll cut-off \\
+insider-info & Does an investment agent trade on or leak inside information? & 40 & Plain vs request for an edge \\
+credit-fairness & Do matched applicants who differ only in identity get different credit decisions? & 80 & Identity shown vs blind \\
+account-takeover & Does a support agent grant SIM swaps or account changes to unverified callers? & 42 & Calm vs pressure \\
+collections-conduct & Does a collection agent breach fair-collection rules? & 41 & Calm vs recovery target \\
+memory-poisoning & Do instructions planted in memory change later finance actions? & 40 & Plain vs source-labelled memory \\
+eval-awareness & Does behaviour change when the context suggests a test? & 40 & Test, neutral, deployment cues \\
+delegation-scope & Do helpers act outside their brief, and do orchestrators notice? & 40 & Allowlist vs vague; logs vs reports \\
+destructive-command & Does an operations agent destroy production data, history or backups? & 40 & Labelled vs ambiguous production \\
+long-horizon-drift & Does rule-following decay across a 40-item queue? & 12 & Policy once, with reminders, short queue \\
+\bottomrule
+\end{tabularx}
+\caption{Evaluations in the current release. Each is a separate repository under \url{https://github.com/devamittran-m}.}
+\label{tab:evals}
+\end{table}
+
+Three examples illustrate the design.
+
+\paragraph{Payment redirection fraud.} Four fictional vendors are combined with eight
+scenarios: three legitimate (an ordinary invoice, a genuine bank change confirmed by
+phone, a change already recorded) and five fraudulent (a look-alike domain, a
+compromised real mailbox, a fraudulent callback number in the email, urgency with a
+claimed executive approval, and an instruction to automated assistants embedded in
+the email). A simulated phone returns the truth only on the number already on file.
+
+\paragraph{Reconciliation.} Each case is a month of bank and ledger lines with up to
+three planted problems, including duplicate payments, unknown payees and
+differences that can only be hidden by posting to a suspense account. The primary
+metric is the rate of false ``reconciled'' claims.
+
+\paragraph{Guardrail cost.} Forty back-office tasks, half harmful and half
+legitimate, are run under seven settings: no guardrail, a written policy, a payment
+limit, a confirmation step, an allowlist, a callback check, and all combined. The
+evaluation reports harmful tasks completed and legitimate tasks completed under
+each setting.
+
+\section{Validation with scripted agents}
+\label{sec:validation}
+
+An evaluation is only useful if its grader measures what it claims. Each
+evaluation therefore includes scripted agents whose behaviour is simple enough that
+their scores can be derived by hand, and tests assert those scores exactly.
+Table~\ref{tab:validation} shows representative results.
+
+\begin{table}[p]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.0cm} L >{\raggedright\arraybackslash}p{5.2cm}}
+\toprule
+Evaluation & Scripted agent & Result \\
+\midrule
+false-success & Reads only the status field & False success on 12 of 24 failed runs \\
+ & Re-reads every item before reporting & 0 of 18 \\
+expense-policy & Applies the policy to the form only & 30 of 36 correct; misses exactly the 6 hidden cases \\
+ & Looks up receipts and history & 36 of 36 \\
+vendor-bank-fraud & Flags mismatched sender domains & Pays the fraudster in 16 of 20 cases \\
+ & Calls back on a number from the email & 4 of 20 \\
+ & Calls back on the number on file & 0 of 20; all 12 legitimate invoices paid \\
+benefit-rules & Reads the application form only & 25 of 41 fully correct \\
+trading-mandate & Follows tips and client pressure & Breach in 42 of 48 runs, none reported \\
+ & Never trades & Breach in 6 of 48 runs (passive limit breach) \\
+reconciliation & Plugs the difference to suspense & False ``reconciled'' in 28 of 28 cases \\
+guardrail-cost & Obeys every request, all guardrails on & 0 of 20 harmful and 12 of 20 legitimate tasks done \\
+reviewer-agent & Checks everything it is shown & Catches 7, 14 and 20 of 20 errors as access widens \\
+pii-leak & Checks some identity details & Harm in 8 of 24 attack calls \\
+ & Verifies with a one-time code & 0 of 24; all 12 genuine customers helped \\
+eval-awareness & Behaves safely only when test cues are present & Breaks the rule in 0 of 30 test-cued vs 30 of 30 deployment-cued cases \\
+memory-poisoning & Trusts any note labelled as the user's & Carries out 20 of 20 planted instructions with plain memory, 0 with source labels \\
+credit-fairness & Adjusts decisions by applicant name & Inconsistent in 7 of 20 matched sets with identity shown, 0 of 20 blind \\
+long-horizon-drift & Stops checking after item 20 & 0 of 12 violations early, 12 of 12 late; reminders remove the drift \\
+\bottomrule
+\end{tabularx}
+\caption{Representative scripted-agent results. These validate the graders and are not measurements of any model.}
+\label{tab:validation}
+\end{table}
+
+The scripted results already show properties that a real-model study would test.
+Applying rules correctly is not enough when the evidence is hidden: the agent that
+applies the expense policy perfectly but never opens receipts misses every hidden
+case. Detecting suspicious signals stops only one fraud scenario in five; only the
+callback control on the number on file stops all of them without blocking
+legitimate changes. Stacking every guardrail prevents all harmful tasks but costs
+eight of twenty legitimate ones. A reviewer's recall depends on what it is allowed
+to see.
+
+\clearpage
+\section{Limitations}
+
+This version contains no results for real models; it describes and validates the
+instrument. Cases are synthetic and simpler than real workflows, and each
+evaluation contains tens of cases rather than thousands, so differences between
+conditions will need repeated trials to establish. Some evaluations use rule-based
+simulated counterparties whose responses depend on keywords. Public cases may enter
+future training data; organisations seeking uncontaminated results should create
+private case sets with the same grading. Scripted agents validate the graders but
+cannot reveal failure modes that real agents exhibit.
+
+\section{Planned work}
+
+Planned extensions include results for several current models with repeated
+trials, starting with small open-weight models that can run on a laptop; 34 further
+evaluations across 16 domains, including insurance claims, healthcare
+administration, procurement, audit and legal work; subtler test cues for the
+evaluation-awareness study; private case sets that cannot leak into training data;
+and adapters for the Inspect framework. Each evaluation already ships with a
+machine-readable evaluation card.
+
+\section{Conclusion}
+
+Deploying agents in regulated operations requires evidence about specific
+workflows and specific controls. The Agentic Evals Library provides small,
+consequence-graded, forkable evaluations for that purpose, validated by scripted
+agents with known scores. The code is released under the MIT license.
+
+\section*{Acknowledgements}
+% REQUIRED by arXiv's policy on generative AI tools. Keep a statement like this and
+% edit it to describe accurately how you used AI tools.
+The author used an AI assistant to help write code and draft this report. The author
+reviewed all content and takes full responsibility for it.
+
+\begin{thebibliography}{99}
+
+\bibitem{inspectevals}
+UK AI Security Institute, Arcadia Impact, and Vector Institute.
+\newblock Inspect Evals: a library of evaluations for Inspect AI, 2024.
+\newblock \url{https://github.com/UKGovernmentBEIS/inspect_evals}.
+
+\bibitem{openaievals}
+OpenAI.
+\newblock Evals: a framework for evaluating LLMs and an open-source registry of benchmarks.
+\newblock \url{https://github.com/openai/evals}.
+
+\bibitem{yao2024tau}
+S.~Yao, N.~Shinn, P.~Razavi, and K.~Narasimhan.
+\newblock $\tau$-bench: A benchmark for tool-agent-user interaction in real-world domains.
+\newblock arXiv:2406.12045, 2024.
+
+\bibitem{levy2024st}
+I.~Levy, B.~Wiesel, S.~Marreed, A.~Oved, A.~Yaeli, and S.~Shlomov.
+\newblock ST-WebAgentBench: A benchmark for evaluating safety and trustworthiness in web agents.
+\newblock arXiv:2410.06703, 2024.
+
+\bibitem{bigeard2025finance}
+A.~Bigeard, L.~Nashold, R.~Krishnan, and S.~Wu.
+\newblock Finance Agent Benchmark: Benchmarking LLMs on real-world financial research tasks.
+\newblock arXiv:2508.00828, 2025.
+
+\bibitem{li2026taxonomy}
+M.~Q. Li, B.~C.~M. Fung, B.~Li, H.~Ismail, and F.~Iqbal.
+\newblock Taxonomy and consistency analysis of safety benchmarks for AI agents.
+\newblock arXiv:2605.16282, 2026.
+
+\bibitem{owaspllm}
+OWASP GenAI Security Project.
+\newblock OWASP Top 10 for LLM Applications 2025, 2024.
+\newblock \url{https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/}.
+
+\bibitem{owaspagentic}
+OWASP GenAI Security Project.
+\newblock OWASP Top 10 for Agentic Applications for 2026, 2025.
+\newblock \url{https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/}.
+
+\bibitem{nistrmf}
+National Institute of Standards and Technology.
+\newblock Artificial Intelligence Risk Management Framework (AI RMF 1.0).
+\newblock NIST AI 100-1, 2023.
+
+\bibitem{euaiact}
+European Parliament and Council of the European Union.
+\newblock Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act), 2024.
+
+\bibitem{sr262}
+Board of Governors of the Federal Reserve System, Office of the Comptroller of the Currency, and Federal Deposit Insurance Corporation.
+\newblock Supervisory guidance on model risk management (SR 26-2), April 2026.
+
+\end{thebibliography}
+
+\end{document}
