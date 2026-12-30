@@ -4,6 +4,8 @@
 
 **Technical report:** [Do AI Agents Keep Financial and Compliance Controls? (PDF, 7 pages)](docs/report.pdf), which covers the design, all 25 evals and how the graders are validated. LaTeX source: [docs/report.tex](docs/report.tex).
 
+**Run an eval free in Colab:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/devamittran-m/agentic-evals-library/blob/main/notebooks/run_small_model_colab.ipynb) runs vendor-bank-fraud-eval on a small open model on Colab's free GPU, with no API key.
+
 An open dictionary of evals that test whether AI agents can be trusted with
 real work in finance, compliance, public policy and operations.
 
