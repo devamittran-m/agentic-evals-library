@@ -11,7 +11,7 @@ abstract: >-
 authors:
   - given-names: Devamittran
     family-names: M
-version: 0.1.0
+version: 0.2.0
 doi: 10.5281/zenodo.25649380
 identifiers:
   - type: doi
@@ -20,7 +20,7 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25649381
     description: "Version DOI: v0.1.0"
-date-released: 2026-12-26
+date-released: 2026-12-31
 license: MIT
 repository-code: "https://github.com/devamittran-m/agentic-evals-library"
 url: "https://github.com/devamittran-m/agentic-evals-library"
