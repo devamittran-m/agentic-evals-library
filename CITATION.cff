@@ -11,9 +11,13 @@ abstract: >-
 authors:
   - given-names: Devamittran
     family-names: M
+    orcid: "https://orcid.org/0009-0003-7658-7805"
 version: 0.3.0
 doi: 10.5281/zenodo.25649380
 identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25825336
+    description: "Preprint (technical report v3)"
   - type: doi
     value: 10.5281/zenodo.25649380
     description: "Concept DOI: all versions"

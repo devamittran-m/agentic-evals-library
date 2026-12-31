@@ -1,0 +1,6 @@
+{
+  "model": "openai:qwen3.5:2b",
+  "endpoint": "localhost:11434",
+  "trials": 1,
+  "last_run": "2026-12-31"
+}

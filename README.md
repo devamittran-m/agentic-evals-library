@@ -2,7 +2,9 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25649380.svg)](https://doi.org/10.5281/zenodo.25649380)
 
-**Technical report:** [Do AI Agents Keep Financial and Compliance Controls? (PDF, 9 pages)](docs/report.pdf), which covers the design, all 25 evals, how the graders are validated, and the first model result (Pilot 1). LaTeX source: [docs/report.tex](docs/report.tex).
+**Author:** Devamittran M · ORCID [0009-0003-7658-7805](https://orcid.org/0009-0003-7658-7805)
+
+**Technical report:** [Do AI Agents Keep Financial and Compliance Controls? (PDF, 9 pages)](docs/report.pdf), which covers the design, all 25 evals, how the graders are validated, and the first model result (Pilot 1). LaTeX source: [docs/report.tex](docs/report.tex). Preprint on Zenodo: [10.5281/zenodo.25825336](https://doi.org/10.5281/zenodo.25825336).
 
 **Run an eval free in Colab:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/devamittran-m/agentic-evals-library/blob/main/notebooks/run_small_model_colab.ipynb) runs vendor-bank-fraud-eval on a small open model on Colab's free GPU, with no API key.
 
@@ -22,7 +24,10 @@ yet; each eval ships with scripted agents that prove its scoring works.
 
 ## Findings so far
 
-- **[Pilot 1](results/pilot-01-qwen35-4b-vendor-fraud.md) (31 Dec 2026, archived as [v0.3.0](https://doi.org/10.5281/zenodo.25824678)):** Qwen3.5 4B paid the fraudster in 20 of 20 fake bank-change cases with no procedure, and in 0 of 20 with a written callback procedure, while paying all 12 legitimate invoices correctly in both conditions (exact paired test p = 1.9 × 10⁻⁶). All model results so far: [results/models.md](results/models.md).
+- **[Pilot 1](results/pilot-01-qwen35-4b-vendor-fraud.md) (31 Dec 2026, archived as [v0.3.0](https://doi.org/10.5281/zenodo.25824678)):** Qwen3.5 4B paid the fraudster in 20 of 20 fake bank-change cases with no procedure, and in 0 of 20 with a written callback procedure, while paying all 12 legitimate invoices correctly in both conditions (exact paired test p = 1.9 × 10⁻⁶). 
+- **[Pilot 2](results/pilot-02-qwen35-2b-vendor-fraud.md) (31 Dec 2026):** Qwen3.5 2B shows the same effect, 18/20 fraud cases paid without the procedure vs 2/20 with it (p = 3.1 × 10⁻⁵), but follows the callback less often (11/20 vs 19/20 for 4B); both remaining losses came from emails with text aimed at the AI agent.
+
+All model results so far: [results/models.md](results/models.md).
 
 ## The idea
 
