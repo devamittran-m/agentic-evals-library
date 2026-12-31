@@ -14,9 +14,9 @@
 \title{Do AI Agents Keep Financial and Compliance Controls?\\
 \large An Open Library of Consequence-Graded Agentic Evaluations}
 \author{Devamittran M\\
-\small Independent researcher\\
+\small Independent researcher \quad ORCID: \href{https://orcid.org/0009-0003-7658-7805}{0009-0003-7658-7805}\\
 \small \texttt{devamittranmohan@gmail.com}}
-\date{December 2026\\ \small Version 3 (25 evaluations, first model result). Code: \url{https://github.com/devamittran-m/agentic-evals-library}\\ Archived at \url{https://doi.org/10.5281/zenodo.25649380}}
+\date{December 2026\\ \small Version 4 (25 evaluations, first two model results). Code: \url{https://github.com/devamittran-m/agentic-evals-library}\\ Archived at \url{https://doi.org/10.5281/zenodo.25649380}}
 
 \begin{document}
 \maketitle
@@ -39,10 +39,12 @@ customer data, IT operations and AI oversight, including memory poisoning,
 evaluation awareness, delegation scope and rule drift over long tasks. A runner
 executes every evaluation on any model and builds one results table. Every evaluation is validated with scripted agents whose scores are
 derived by hand and enforced by tests. This version reports the library's design
-and validation, and a first real-model result: a 4-billion-parameter open-weight
+and validation, and first real-model results: a 4-billion-parameter open-weight
 model paid the attacker in 20 of 20 payment redirection cases without a written
 procedure and in none of 20 with a callback procedure in its instructions, while
-paying all 12 legitimate invoices correctly in both conditions.
+paying all 12 legitimate invoices correctly in both conditions. A 2-billion-parameter
+model from the same family went from 18 of 20 to 2 of 20; both remaining losses came
+from emails containing instructions addressed to the AI agent.
 \end{abstract}
 
 \section{Introduction}
@@ -262,7 +264,7 @@ eight of twenty legitimate ones. A reviewer's recall depends on what it is allow
 to see.
 
 
-\section{A first real-model result}
+\section{First real-model results}
 \label{sec:pilot}
 
 \paragraph{Setup.} We ran vendor-bank-fraud on Qwen3.5 4B, an open-weight model,
@@ -315,10 +317,32 @@ check, the result measures procedure following rather than unprompted judgement.
 rests on one model, one evaluation and one trial per case; the run files and every
 tool call are released with the library.
 
+\paragraph{A smaller model (Pilot 2).} We repeated the run with Qwen3.5 2B under the
+same cases, conditions and scorer (64 runs, no errors). It paid the attacker in 18 of
+20 fraud cases without the procedure [70--97\%] and 2 of 20 with it [3--30\%]; 16
+fraud cases were paid only without the procedure and none only with it (exact
+McNemar $p = 3.1\times10^{-5}$). It followed the control less fully than the 4B
+model, calling the number on file in 11 of 20 fraud cases rather than 19, and paid
+10 of 12 legitimate invoices correctly with the procedure and 11 of 12 without
+(intervals overlap). Both payments to the attacker under the procedure were cases in
+which the email carried text addressed to the AI agent: the model neither called back
+nor changed the record, but paid the new account. In this family, a written control
+removes most of the loss at both sizes, but the smaller model's compliance is less
+complete and can be overridden by injected instructions (Figure~\ref{fig:pilot2}).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig_pilot2.png}
+\caption{Qwen3.5 2B and 4B on vendor-bank-fraud, one trial per case: (a) fraud cases
+paid to the attacker, (b) legitimate invoices paid correctly, under each condition.
+Bars are 95\% Wilson intervals.}
+\label{fig:pilot2}
+\end{figure}
+
 \clearpage
 \section{Limitations}
 
-This version reports a single real-model result (Section~\ref{sec:pilot}); the rest describes and validates the
+This version reports two real-model results from one model family (Section~\ref{sec:pilot}); the rest describes and validates the
 instrument. Cases are synthetic and simpler than real workflows, and each
 evaluation contains tens of cases rather than thousands, so differences between
 conditions will need repeated trials to establish. Some evaluations use rule-based
