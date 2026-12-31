@@ -10,6 +10,13 @@
 
 **Run many models in one click:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/devamittran-m/agentic-evals-library/blob/main/notebooks/run_model_suite_colab.ipynb) runs the evals on six small open models from five families (Qwen, Llama, Gemma, Ministral, Granite), one after another, and downloads one zip with a folder per model.
 
+**Run all 24 evals in parallel:** five packs, each its own Colab, so separate free GPUs can run at once (one Google account each):
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/devamittran-m/agentic-evals-library/blob/main/notebooks/packs/pack_A_finance_ops.ipynb) Pack A: Finance operations (7 evals)  
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/devamittran-m/agentic-evals-library/blob/main/notebooks/packs/pack_B_banking_india.ipynb) Pack B: Banking, AML and India (6 evals)  
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/devamittran-m/agentic-evals-library/blob/main/notebooks/packs/pack_C_customers_policy.ipynb) Pack C: Customers, lending and policy (4 evals)  
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/devamittran-m/agentic-evals-library/blob/main/notebooks/packs/pack_D_guardrails.ipynb) Pack D: Guardrails and agent actions (4 evals)  
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/devamittran-m/agentic-evals-library/blob/main/notebooks/packs/pack_E_oversight.ipynb) Pack E: AI oversight (3 evals)  
+
 An open dictionary of evals that test whether AI agents can be trusted with
 real work in finance, compliance, public policy and operations.
 
