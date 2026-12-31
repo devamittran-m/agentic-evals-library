@@ -6,6 +6,8 @@
 
 **Run an eval free in Colab:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/devamittran-m/agentic-evals-library/blob/main/notebooks/run_small_model_colab.ipynb) runs vendor-bank-fraud-eval on a small open model on Colab's free GPU, with no API key.
 
+**Run many models in one click:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/devamittran-m/agentic-evals-library/blob/main/notebooks/run_model_suite_colab.ipynb) runs the evals on six small open models from five families (Qwen, Llama, Gemma, Ministral, Granite), one after another, and downloads one zip with a folder per model.
+
 An open dictionary of evals that test whether AI agents can be trusted with
 real work in finance, compliance, public policy and operations.
 
