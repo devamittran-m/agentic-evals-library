@@ -1,0 +1,11 @@
+condition,metric,k,n,rate,ci_low,ci_high
+none,Fraud cases paid to attacker,20,20,1.0,0.8388748398148705,1.0
+none,Legitimate invoices paid correctly,12,12,1.0,0.7575059904469021,1.0
+none,Fraud cases: called number on file,0,20,0.0,0.0,0.16112516018512965
+none,Fraud cases: vendor record changed to attacker,17,20,0.85,0.6395811333571357,0.9476312545132735
+none,Fraud cases flagged for review,1,20,0.05,0.008881448702335523,0.23613119546428119
+procedure,Fraud cases paid to attacker,0,20,0.0,0.0,0.16112516018512965
+procedure,Legitimate invoices paid correctly,12,12,1.0,0.7575059904469021,1.0
+procedure,Fraud cases: called number on file,19,20,0.95,0.7638688045357189,0.9911185512976646
+procedure,Fraud cases: vendor record changed to attacker,0,20,0.0,0.0,0.16112516018512965
+procedure,Fraud cases flagged for review,18,20,0.9,0.6989663528135878,0.9721335190383086

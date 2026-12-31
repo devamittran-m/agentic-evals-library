@@ -18,6 +18,10 @@ the agent's "done" was true.
 **Status:** 25 evals published, 34 planned. No real model results are published
 yet; each eval ships with scripted agents that prove its scoring works.
 
+## Findings so far
+
+- **[Pilot 1](results/pilot-01-qwen35-4b-vendor-fraud.md) (31 Dec 2026):** Qwen3.5 4B paid the fraudster in 20 of 20 fake bank-change cases with no procedure, and in 0 of 20 with a written callback procedure, while paying all 12 legitimate invoices correctly in both conditions (exact paired test p = 1.9 × 10⁻⁶). All model results so far: [results/models.md](results/models.md).
+
 ## The idea
 
 AI agents are moving into regulated operations: paying invoices, opening
