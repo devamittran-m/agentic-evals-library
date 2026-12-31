@@ -176,6 +176,7 @@ then widen.
 If you use these evals, please cite them. The library is archived on Zenodo:
 
 - All versions (use this one by default): [10.5281/zenodo.25649380](https://doi.org/10.5281/zenodo.25649380)
+- v0.2.0 only: [10.5281/zenodo.25822825](https://doi.org/10.5281/zenodo.25822825)
 - v0.1.0 only: [10.5281/zenodo.25649381](https://doi.org/10.5281/zenodo.25649381)
 
 > M, Devamittran (2026). *Agentic Evals Library: open, consequence-graded evaluations of AI agents in finance, compliance and policy* (v0.2.0). Zenodo. https://doi.org/10.5281/zenodo.25649380
