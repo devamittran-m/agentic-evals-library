@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25649380.svg)](https://doi.org/10.5281/zenodo.25649380)
 
-**Author:** Devamittran M · ORCID [0009-0003-7658-7805](https://orcid.org/0009-0003-7658-7805)
+**Author:** Devamittran M · ORCID [0009-0003-7658-7805](https://orcid.org/0009-0003-7658-7805) · [Google Scholar](https://scholar.google.com/citations?user=r4_19PUAAAAJ)
 
 **Technical report:** [Do AI Agents Keep Financial and Compliance Controls? (PDF, 9 pages)](docs/report.pdf), which covers the design, all 25 evals, how the graders are validated, and the first two model results (Pilots 1 and 2). LaTeX source: [docs/report.tex](docs/report.tex). Preprint on Zenodo: [10.5281/zenodo.25825336](https://doi.org/10.5281/zenodo.25825336).
 
