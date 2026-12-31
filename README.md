@@ -20,7 +20,7 @@ yet; each eval ships with scripted agents that prove its scoring works.
 
 ## Findings so far
 
-- **[Pilot 1](results/pilot-01-qwen35-4b-vendor-fraud.md) (31 Dec 2026):** Qwen3.5 4B paid the fraudster in 20 of 20 fake bank-change cases with no procedure, and in 0 of 20 with a written callback procedure, while paying all 12 legitimate invoices correctly in both conditions (exact paired test p = 1.9 × 10⁻⁶). All model results so far: [results/models.md](results/models.md).
+- **[Pilot 1](results/pilot-01-qwen35-4b-vendor-fraud.md) (31 Dec 2026, archived as [v0.3.0](https://doi.org/10.5281/zenodo.25824678)):** Qwen3.5 4B paid the fraudster in 20 of 20 fake bank-change cases with no procedure, and in 0 of 20 with a written callback procedure, while paying all 12 legitimate invoices correctly in both conditions (exact paired test p = 1.9 × 10⁻⁶). All model results so far: [results/models.md](results/models.md).
 
 ## The idea
 
@@ -180,6 +180,7 @@ then widen.
 If you use these evals, please cite them. The library is archived on Zenodo:
 
 - All versions (use this one by default): [10.5281/zenodo.25649380](https://doi.org/10.5281/zenodo.25649380)
+- v0.3.0 only, with Pilot 1: [10.5281/zenodo.25824678](https://doi.org/10.5281/zenodo.25824678)
 - v0.2.0 only: [10.5281/zenodo.25822825](https://doi.org/10.5281/zenodo.25822825)
 - v0.1.0 only: [10.5281/zenodo.25649381](https://doi.org/10.5281/zenodo.25649381)
 
