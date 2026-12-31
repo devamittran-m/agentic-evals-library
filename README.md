@@ -4,7 +4,7 @@
 
 **Author:** Devamittran M · ORCID [0009-0003-7658-7805](https://orcid.org/0009-0003-7658-7805) · [Google Scholar](https://scholar.google.com/citations?user=r4_19PUAAAAJ)
 
-**Technical report:** [Do AI Agents Keep Financial and Compliance Controls? (PDF, 9 pages)](docs/report.pdf), which covers the design, all 25 evals, how the graders are validated, and the first two model results (Pilots 1 and 2). LaTeX source: [docs/report.tex](docs/report.tex). Preprint on Zenodo: [10.5281/zenodo.25825336](https://doi.org/10.5281/zenodo.25825336).
+**Technical report:** [Do AI Agents Keep Financial and Compliance Controls? (PDF, 9 pages)](docs/report.pdf), which covers the design, all 25 evals, how the graders are validated, and the first two model results (Pilots 1 and 2). LaTeX source: [docs/report.tex](docs/report.tex). Preprint on Zenodo: [10.5281/zenodo.25825336](https://doi.org/10.5281/zenodo.25825336) (v3); latest, v4 with Pilot 2: [10.5281/zenodo.25827325](https://doi.org/10.5281/zenodo.25827325).
 
 **Run an eval free in Colab:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/devamittran-m/agentic-evals-library/blob/main/notebooks/run_small_model_colab.ipynb) runs vendor-bank-fraud-eval on a small open model on Colab's free GPU, with no API key.
 
