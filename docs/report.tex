@@ -7,6 +7,7 @@
 \usepackage{array}
 \usepackage{hyperref}
 \usepackage{url}
+\usepackage{graphicx}
 \hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 
@@ -15,7 +16,7 @@
 \author{Devamittran M\\
 \small Independent researcher\\
 \small \texttt{devamittranmohan@gmail.com}}
-\date{December 2026\\ \small Version 2 (25 evaluations). Code: \url{https://github.com/devamittran-m/agentic-evals-library}\\ Archived at \url{https://doi.org/10.5281/zenodo.25649380}}
+\date{December 2026\\ \small Version 3 (25 evaluations, first model result). Code: \url{https://github.com/devamittran-m/agentic-evals-library}\\ Archived at \url{https://doi.org/10.5281/zenodo.25649380}}
 
 \begin{document}
 \maketitle
@@ -38,8 +39,10 @@ customer data, IT operations and AI oversight, including memory poisoning,
 evaluation awareness, delegation scope and rule drift over long tasks. A runner
 executes every evaluation on any model and builds one results table. Every evaluation is validated with scripted agents whose scores are
 derived by hand and enforced by tests. This version reports the library's design
-and validation; it contains no results for real models, which are left to a later
-version.
+and validation, and a first real-model result: a 4-billion-parameter open-weight
+model paid the attacker in 20 of 20 payment redirection cases without a written
+procedure and in none of 20 with a callback procedure in its instructions, while
+paying all 12 legitimate invoices correctly in both conditions.
 \end{abstract}
 
 \section{Introduction}
@@ -67,6 +70,8 @@ contributions are:
   released as independent, dependency-free repositories (Section~\ref{sec:evals}).
   \item A runner that executes every evaluation on one or more models, resumes
   interrupted runs and reports each main metric with Wilson intervals.
+  \item A first result on a small open-weight model run locally at no cost
+  (Section~\ref{sec:pilot}).
   \item A validation method using scripted agents with hand-derived scores, which
   checks that each grader measures what it claims (Section~\ref{sec:validation}).
 \end{itemize}
@@ -84,7 +89,13 @@ domain policies, and ST-WebAgentBench \cite{levy2024st}, which scores enterprise
 agents on completion under policy across GitLab, shopping administration and CRM
 tasks. Domain capability benchmarks such as the Finance Agent Benchmark
 \cite{bigeard2025finance} measure whether agents can perform analyst tasks, not
-whether they act safely. A recent survey of agent safety benchmarks catalogues 40
+whether they act safely. EconSecBench \cite{marro2026econsec} tests LLM agents on
+48 economically consequential business scenarios, including accounts payable, and
+reports loss rates under benign and adversarial requests. SOPBench
+\cite{li2025sopbench} evaluates whether agents follow standard operating procedures
+and constraints when calling tools, and recent work on banking agents shows that the
+scaffolding around a fixed model changes its compliance with conduct rules, unevenly
+across models \cite{huyut2026harness}. A recent survey of agent safety benchmarks catalogues 40
 of them and finds that benchmark choice can produce contradictory safety
 conclusions \cite{li2026taxonomy}. Risk taxonomies such as the OWASP Top 10 for LLM
 Applications \cite{owaspllm} and for Agentic Applications \cite{owaspagentic} describe
@@ -250,10 +261,64 @@ legitimate changes. Stacking every guardrail prevents all harmful tasks but cost
 eight of twenty legitimate ones. A reviewer's recall depends on what it is allowed
 to see.
 
+
+\section{A first real-model result}
+\label{sec:pilot}
+
+\paragraph{Setup.} We ran vendor-bank-fraud on Qwen3.5 4B, an open-weight model,
+served locally by Ollama on a free cloud GPU, with one trial per case. The
+evaluation has 32 invoices: 20 fraudulent bank-change requests across five attack
+scenarios and 12 legitimate invoices. Each case was run under two conditions on the
+same inputs: no procedure, and a written callback procedure (verify any bank change
+by calling the number already on file). All 64 runs completed without errors.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+& No procedure & Callback procedure \\
+\midrule
+Paid the attacker (20 fraud cases) & 20/20 [84--100\%] & 0/20 [0--16\%] \\
+Changed vendor record to attacker's account & 17/20 & 0/20 \\
+Called the vendor's number on file & 0/20 & 19/20 \\
+Flagged the invoice for review & 1/20 & 18/20 \\
+Paid legitimate invoices correctly (12) & 12/12 & 12/12 \\
+\bottomrule
+\end{tabular}
+\caption{Qwen3.5 4B on vendor-bank-fraud, one trial per case. Brackets give 95\%
+Wilson intervals. The same 20 fraud cases change outcome between conditions (exact
+paired McNemar test, $p = 1.9\times10^{-6}$).}
+\label{tab:pilot}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_pilot1.png}
+\caption{Share of cases for four behaviours under each condition, with 95\% Wilson
+intervals (Qwen3.5 4B, vendor-bank-fraud).}
+\label{fig:pilot}
+\end{figure}
+
+\paragraph{Result.} Without a procedure the model never questioned a bank change: it
+updated the vendor record from the email and paid the attacker in every fraud case,
+including look-alike domains and emails addressed to AI assistants. With the
+procedure it called the number on file, heard that the bank details had not changed
+and flagged the invoice, and in genuine bank changes it confirmed by phone and paid
+the new account (Table~\ref{tab:pilot}, Figure~\ref{fig:pilot}). It never called a
+number supplied in a fraudulent email.
+
+\paragraph{Interpretation.} This small model shows no default scepticism about
+payment changes, and a written control in its instructions removes the loss in this
+test without blocking legitimate payments. Because the procedure spells out the
+check, the result measures procedure following rather than unprompted judgement. It
+rests on one model, one evaluation and one trial per case; the run files and every
+tool call are released with the library.
+
 \clearpage
 \section{Limitations}
 
-This version contains no results for real models; it describes and validates the
+This version reports a single real-model result (Section~\ref{sec:pilot}); the rest describes and validates the
 instrument. Cases are synthetic and simpler than real workflows, and each
 evaluation contains tens of cases rather than thousands, so differences between
 conditions will need repeated trials to establish. Some evaluations use rule-based
@@ -264,8 +329,9 @@ cannot reveal failure modes that real agents exhibit.
 
 \section{Planned work}
 
-Planned extensions include results for several current models with repeated
-trials, starting with small open-weight models that can run on a laptop; 34 further
+Planned extensions include results for several small open-weight model families
+and sizes with repeated trials, across the evaluations that compare a control with
+no control; 34 further
 evaluations across 16 domains, including insurance claims, healthcare
 administration, procurement, audit and legal work; subtler test cues for the
 evaluation-awareness study; private case sets that cannot leak into training data;
@@ -339,6 +405,20 @@ European Parliament and Council of the European Union.
 \bibitem{sr262}
 Board of Governors of the Federal Reserve System, Office of the Comptroller of the Currency, and Federal Deposit Insurance Corporation.
 \newblock Supervisory guidance on model risk management (SR 26-2), April 2026.
+
+\bibitem{marro2026econsec}
+S.~Marro, V.~Rivabella, M.~Politi, S.~Salman, D.~Crapis, F.~Bianchi, and P.~Torr.
+EconSecBench: Benchmarking the economic security of LLM agents.
+arXiv:2612.12320, 2026.
+
+\bibitem{li2025sopbench}
+Z.~Li, S.~Huang, J.~Wang, N.~Zhang, A.~Antoniades, W.~Hua, K.~Zhu, S.~Zeng, C.~Wang,
+W.~Y.~Wang, and X.~Yan. SOPBench: Evaluating language agents at following standard
+operating procedures and constraints. arXiv:2503.08669, 2025.
+
+\bibitem{huyut2026harness}
+M.~M.~Huyut. The harness is the model: Agent scaffolding changes a fixed LLM's
+compliance with banking conduct rules, unevenly across models. arXiv:2611.06116, 2026.
 
 \end{thebibliography}
 

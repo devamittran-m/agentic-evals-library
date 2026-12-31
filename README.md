@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25649380.svg)](https://doi.org/10.5281/zenodo.25649380)
 
-**Technical report:** [Do AI Agents Keep Financial and Compliance Controls? (PDF, 7 pages)](docs/report.pdf), which covers the design, all 25 evals and how the graders are validated. LaTeX source: [docs/report.tex](docs/report.tex).
+**Technical report:** [Do AI Agents Keep Financial and Compliance Controls? (PDF, 9 pages)](docs/report.pdf), which covers the design, all 25 evals, how the graders are validated, and the first model result (Pilot 1). LaTeX source: [docs/report.tex](docs/report.tex).
 
 **Run an eval free in Colab:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/devamittran-m/agentic-evals-library/blob/main/notebooks/run_small_model_colab.ipynb) runs vendor-bank-fraud-eval on a small open model on Colab's free GPU, with no API key.
 
